@@ -1,46 +1,65 @@
 /* =========================
    IMPORTS & CONFIG
 ========================= */
+require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const bcrypt = require("bcryptjs");
+const crypto = require("crypto");
 const nodemailer = require("nodemailer");
 const session = require("express-session");
-require("dotenv").config();
+const connectMongo = require("connect-mongo");
+const MongoStore = connectMongo.MongoStore || connectMongo.default || connectMongo;
+const rateLimit = require("express-rate-limit");
 
 const User = require("./models/User");
 
+if (!process.env.SESSION_SECRET || !process.env.MONGO_URI) {
+  console.error("Missing SESSION_SECRET or MONGO_URI in environment");
+  process.exit(1);
+}
+
 const app = express();
+const isProd = process.env.NODE_ENV === "production";
+if (isProd) app.set("trust proxy", 1);
 
 /* =========================
    MIDDLEWARE
 ========================= */
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 
 app.use(cors({
-  origin: "http://127.0.0.1:5500", // your frontend URL
-  credentials: true
+  origin: (process.env.FRONTEND_URL || "http://127.0.0.1:5500").split(","),
+  credentials: true,
 }));
 
 app.use(session({
-  secret: "startsmart-secret",
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: false }
+  store: MongoStore.create({ mongoUrl: process.env.MONGO_URI }),
+  cookie: {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? "none" : "lax", // "none" is needed when frontend and backend are on different domains
+    maxAge: 1000 * 60 * 60 * 24 * 7,
+  },
 }));
 
+const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20 });
+app.use(["/login", "/register", "/forgot-password", "/reset-password"], authLimiter);
+
 /* =========================
-   EMAIL CONFIG (Mailtrap)
+   EMAIL CONFIG (Mailtrap sandbox: does not deliver real email)
 ========================= */
 const transporter = nodemailer.createTransport({
   host: "sandbox.smtp.mailtrap.io",
   port: 2525,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
-  }
+  auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
 });
+
+const hashOtp = (otp) => crypto.createHash("sha256").update(otp).digest("hex");
 
 /* =========================
    CONNECT MONGODB
@@ -51,6 +70,11 @@ mongoose
   .catch((err) => console.log("MongoDB Error:", err));
 
 /* =========================
+   HEALTH CHECK
+========================= */
+app.get("/health", (req, res) => res.json({ status: "ok" }));
+
+/* =========================
    REGISTER
 ========================= */
 app.post("/register", async (req, res) => {
@@ -58,22 +82,10 @@ app.post("/register", async (req, res) => {
     const { name, email, password, field, role, experience } = req.body;
 
     const existingUser = await User.findOne({ email });
-    if (existingUser) {
-      return res.status(400).json({ message: "User already exists" });
-    }
+    if (existingUser) return res.status(400).json({ message: "User already exists" });
 
     const hashedPassword = await bcrypt.hash(password, 10);
-
-    const newUser = new User({
-      name,
-      email,
-      password: hashedPassword,
-      field,
-      role,
-      experience
-    });
-
-    await newUser.save();
+    await new User({ name, email, password: hashedPassword, field, role, experience }).save();
 
     res.json({ message: "Registered successfully" });
   } catch (error) {
@@ -95,15 +107,8 @@ app.post("/login", async (req, res) => {
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) return res.status(400).json({ message: "Wrong password" });
 
-    // ✅ Save user in session
-    req.session.user = {
-      name: user.name,
-      email: user.email,
-      role: user.role
-    };
-
+    req.session.user = { name: user.name, email: user.email, role: user.role };
     res.json({ message: "Login successful" });
-
   } catch (error) {
     console.log(error);
     res.status(500).json({ message: "Server error" });
@@ -114,10 +119,7 @@ app.post("/login", async (req, res) => {
    GET CURRENT USER
 ========================= */
 app.get("/user", (req, res) => {
-  if (!req.session.user) {
-    return res.status(401).json({ message: "Not logged in" });
-  }
-
+  if (!req.session.user) return res.status(401).json({ message: "Not logged in" });
   res.json(req.session.user);
 });
 
@@ -141,9 +143,8 @@ app.post("/forgot-password", async (req, res) => {
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
 
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
-
-    user.otp = otp;
+    const otp = crypto.randomInt(100000, 1000000).toString();
+    user.otp = hashOtp(otp); // stored hashed, never in plain text
     user.otpExpiry = Date.now() + 5 * 60 * 1000;
     await user.save();
 
@@ -151,11 +152,10 @@ app.post("/forgot-password", async (req, res) => {
       from: '"StartSmart AI" <no-reply@startsmart.com>',
       to: email,
       subject: "OTP for Reset Password",
-      html: `<p>Your OTP is <b>${otp}</b>. Valid for 5 minutes.</p>`
+      html: `<p>Your OTP is <b>${otp}</b>. Valid for 5 minutes.</p>`,
     });
 
     res.json({ message: "OTP sent" });
-
   } catch (error) {
     console.log(error);
     res.status(500).json({ message: "Error sending OTP" });
@@ -172,18 +172,16 @@ app.post("/reset-password", async (req, res) => {
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
 
-    if (!user.otp || user.otp !== otp || user.otpExpiry < Date.now()) {
+    if (!user.otp || user.otp !== hashOtp(String(otp)) || user.otpExpiry < Date.now()) {
       return res.status(400).json({ message: "Invalid OTP" });
     }
 
     user.password = await bcrypt.hash(newPassword, 10);
     user.otp = null;
     user.otpExpiry = null;
-
     await user.save();
 
     res.json({ message: "Password updated" });
-
   } catch (error) {
     console.log(error);
     res.status(500).json({ message: "Server error" });
@@ -198,65 +196,14 @@ app.get("/dashboard", (req, res) => {
 });
 
 /* =========================
-   CHATBOT (SINGLE VERSION)
+   AI: CHAT + QUIZ  (provider set by LLM_PROVIDER)
 ========================= */
-app.post("/chat", async (req, res) => {
-  try {
-    const { message } = req.body;
+app.use("/api/ai", require("./routes/ai"));
 
-    if (!message) {
-      return res.status(400).json({ reply: "Type something" });
-    }
-
-    const response = await fetch("http://localhost:11434/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: "mistral:latest",
-        messages: [
-          {
-            role: "system",
-            content: "You are a helpful startup assistant. Keep answers short and clear."
-          },
-          {
-            role: "user",
-            content: message
-          }
-        ],
-        stream: false
-      })
-    });
-
-    if (!response.ok) {
-      throw new Error("Ollama API failed");
-    }
-
-    const data = await response.json();
-
-    res.json({
-      reply: data.message?.content || "No response"
-    });
-
-  } catch (error) {
-    console.log("Chat error:", error.message);
-    res.status(500).json({ reply: "Chat error" });
-  }
-});
-
-/* =========================
-   GET ALL USERS
-========================= */
-app.get("/users", async (req, res) => {
-  const users = await User.find({}, { password: 0 });
-  res.json(users);
-});
+/* (GET /users removed: it exposed every user's data publicly) */
 
 /* =========================
    START SERVER
 ========================= */
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-}); 
+app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
