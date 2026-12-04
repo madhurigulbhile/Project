@@ -11,6 +11,7 @@ const nodemailer = require("nodemailer");
 const session = require("express-session");
 const connectMongo = require("connect-mongo");
 const MongoStore = connectMongo.MongoStore || connectMongo.default || connectMongo;
+
 const rateLimit = require("express-rate-limit");
 
 const User = require("./models/User");
@@ -149,7 +150,7 @@ app.post("/forgot-password", async (req, res) => {
     await user.save();
 
     await transporter.sendMail({
-      from: '"StartSmart AI" <no-reply@startsmart.com>',
+      from: '"FounderMentor AI" <no-reply@foundermentor.com>',
       to: email,
       subject: "OTP for Reset Password",
       html: `<p>Your OTP is <b>${otp}</b>. Valid for 5 minutes.</p>`,
@@ -199,6 +200,7 @@ app.get("/dashboard", (req, res) => {
    AI: CHAT + QUIZ  (provider set by LLM_PROVIDER)
 ========================= */
 app.use("/api/ai", require("./routes/ai"));
+app.use("/api/books", require("./routes/books"));
 
 /* (GET /users removed: it exposed every user's data publicly) */
 
