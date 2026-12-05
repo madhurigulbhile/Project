@@ -13,7 +13,7 @@ const connectMongo = require("connect-mongo");
 const MongoStore = connectMongo.MongoStore || connectMongo.default || connectMongo;
 
 const rateLimit = require("express-rate-limit");
-
+const UserData = require("./models/UserData");
 const User = require("./models/User");
 
 if (!process.env.SESSION_SECRET || !process.env.MONGO_URI) {
@@ -119,9 +119,22 @@ app.post("/login", async (req, res) => {
 /* =========================
    GET CURRENT USER
 ========================= */
-app.get("/user", (req, res) => {
+app.get("/user", async (req, res) => {
   if (!req.session.user) return res.status(401).json({ message: "Not logged in" });
-  res.json(req.session.user);
+  try {
+    const u = await User.findOne({ email: req.session.user.email });
+    if (!u) return res.status(401).json({ message: "Not logged in" });
+    res.json({
+      name: u.name,
+      email: u.email,
+      role: u.role,
+      field: u.field,
+      experience: u.experience,
+    });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Server error" });
+  }
 });
 
 /* =========================
@@ -201,6 +214,34 @@ app.get("/dashboard", (req, res) => {
 ========================= */
 app.use("/api/ai", require("./routes/ai"));
 app.use("/api/books", require("./routes/books"));
+
+/* ===== PER-USER DATA (finance, learning progress, chat) ===== */
+const ALLOWED_KEYS = ["finance", "learning", "chat"];
+
+function requireLogin(req, res, next) {
+  if (!req.session.user) return res.status(401).json({ message: "Not logged in" });
+  if (!ALLOWED_KEYS.includes(req.params.key)) return res.status(400).json({ message: "Invalid key" });
+  next();
+}
+
+app.get("/api/data/:key", requireLogin, async (req, res) => {
+  const doc = await UserData.findOne({ email: req.session.user.email, key: req.params.key });
+  res.json({ value: doc ? doc.value : null });
+});
+
+app.put("/api/data/:key", requireLogin, async (req, res) => {
+  await UserData.findOneAndUpdate(
+    { email: req.session.user.email, key: req.params.key },
+    { value: req.body.value },
+    { upsert: true }
+  );
+  res.json({ ok: true });
+});
+
+app.delete("/api/data/:key", requireLogin, async (req, res) => {
+  await UserData.deleteOne({ email: req.session.user.email, key: req.params.key });
+  res.json({ ok: true });
+});
 
 /* (GET /users removed: it exposed every user's data publicly) */
 

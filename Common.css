@@ -1,0 +1,109 @@
+/* =========================================================
+   Startora AI - shared NAVBAR + FOOTER (use on every page)
+   Add in <head>:  <link rel="stylesheet" href="common.css">
+   Also needs the Poppins font link.
+   ========================================================= */
+
+/* ---------- NAVBAR ---------- */
+.sa-navbar{
+    background:#fff;
+    padding:14px 60px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 18px rgba(91,33,182,0.08);
+    font-family:'Poppins',sans-serif;
+}
+.sa-logo{
+    font-size:26px;
+    font-weight:700;
+    color:#6d28d9;
+    text-decoration:none;
+    letter-spacing:-0.3px;
+}
+.sa-right{display:flex;align-items:center;gap:14px;}
+.sa-links{display:flex;align-items:center;gap:6px;}
+.sa-links a{
+    padding:11px 20px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:500;
+    color:#1e1b4b;
+    text-decoration:none;
+    transition:.2s;
+}
+.sa-links a:hover{background:#f3e8ff;color:#6d28d9;}
+.sa-links a.active{
+    background:linear-gradient(135deg,#7c3aed,#5b21b6);
+    color:#fff;
+    box-shadow:0 6px 14px rgba(124,58,237,0.35);
+}
+.sa-avatar{
+    width:48px;height:48px;border-radius:14px;
+    background:#f3e8ff;border:1px solid #e9d5ff;
+    display:flex;align-items:center;justify-content:center;
+    margin-left:10px;cursor:pointer;
+}
+.sa-avatar svg{width:24px;height:24px;fill:#4c1d95;}
+.sa-toggle{
+    display:none;background:#f3e8ff;border:none;border-radius:10px;
+    width:44px;height:44px;font-size:22px;cursor:pointer;color:#4c1d95;
+}
+
+@media(max-width:1000px){
+    .sa-navbar{padding:12px 20px;flex-wrap:wrap;}
+    .sa-toggle{display:block;}
+    .sa-right{width:auto;}
+    .sa-links{
+        display:none;flex-direction:column;align-items:stretch;width:100%;
+        order:3;padding-top:12px;
+    }
+    .sa-links.open{display:flex;}
+    .sa-avatar{display:none;}
+}
+
+/* ---------- FOOTER ---------- */
+.sa-footer{
+    background:linear-gradient(135deg,#1e1b4b 0%,#3b1d7a 100%);
+    color:#e9e5ff;
+    border-radius:28px 28px 0 0;
+    padding:50px 70px 20px;
+    margin-top:40px;
+    font-family:'Poppins',sans-serif;
+}
+.sa-footer-grid{
+    display:grid;
+    grid-template-columns:1.6fr 1fr 1.3fr 1.3fr;
+    gap:40px;
+}
+.sa-footer h3{margin:0 0 16px;font-size:18px;color:#fff;font-weight:600;}
+.sa-footer .f-brand{font-size:26px;font-weight:700;color:#fff;margin:0 0 6px;}
+.sa-footer .f-tag{color:#a78bfa;font-size:15px;margin:0 0 16px;}
+.sa-footer .f-desc{font-size:15px;line-height:1.8;color:#d8d2ff;margin:0;}
+.sa-footer ul{list-style:none;padding:0;margin:0;}
+.sa-footer li{margin-bottom:12px;font-size:15px;}
+.sa-footer li a{color:#d8d2ff;text-decoration:none;}
+.sa-footer li a:hover{color:#fff;text-decoration:underline;}
+.sa-footer .f-connect p{font-size:15px;line-height:1.7;margin:0 0 16px;color:#d8d2ff;}
+.sa-footer .f-connect b{color:#fff;}
+.sa-social{display:flex;gap:12px;flex-wrap:wrap;}
+.sa-social a{
+    background:rgba(255,255,255,0.12);color:#e9e5ff;text-decoration:none;
+    padding:12px 22px;border-radius:25px;font-size:14px;font-weight:500;transition:.2s;
+}
+.sa-social a:hover{background:rgba(255,255,255,0.25);}
+.sa-footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.15);
+    margin-top:34px;padding-top:18px;text-align:center;font-size:14px;color:#c4b5fd;
+}
+
+@media(max-width:900px){
+    .sa-footer{padding:36px 24px 20px;}
+    .sa-footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:560px){
+    .sa-footer-grid{grid-template-columns:1fr;}
+}

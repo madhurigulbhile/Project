@@ -3,475 +3,425 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Government Schemes for Entrepreneurs</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<title>Government Schemes | Startora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme-light.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="common.css">
 <style>
-body {
-    margin:0;
-    font-family:'Poppins', sans-serif;
-    background:#f4f6f9;
+:root{
+    --primary:#5b21b6;
+    --primary-2:#7c3aed;
+    --soft:#ede9fe;
+    --bg:#f5f3ff;
+    --text:#1e1b4b;
+    --muted:#6b7280;
+    --card:#ffffff;
+    --border:#e5e7eb;
+}
+/* hide the old navbar that js/layout.js injects (we use the shared navbar above) */
+#site-header{display:none !important;}
+#site-footer{display:none !important;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);}
+a{text-decoration:none;color:inherit;}
+
+/* ---------- HERO ---------- */
+.hero{
+    background:linear-gradient(135deg,#ede9fe 0%,#ddd6fe 50%,#f5f3ff 100%);
+    padding:40px 60px;display:flex;align-items:center;justify-content:space-between;gap:30px;
+    position:relative;overflow:hidden;
+}
+.hero-left{display:flex;align-items:center;gap:25px;}
+.emblem{font-size:70px;padding-right:25px;border-right:2px solid #c4b5fd;}
+.hero h1{margin:0;font-size:36px;line-height:1.2;color:var(--text);}
+.hero h1 span{color:var(--primary-2);display:block;}
+.hero p.sub{margin:10px 0;font-size:16px;font-weight:500;}
+.hero .tags{font-size:13px;font-weight:500;color:#374151;}
+.hero-right{text-align:center;}
+.hero-right .quote{font-size:24px;font-style:italic;color:var(--primary-2);font-weight:500;line-height:1.3;}
+.hero-right .badge-si{
+    display:inline-block;margin-top:10px;background:#fff;padding:8px 18px;border-radius:12px;
+    font-weight:700;color:#f97316;box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+.hashtag{position:absolute;top:12px;right:30px;font-weight:600;color:var(--primary);font-size:14px;}
+
+/* ---------- MAIN LAYOUT ---------- */
+.page{display:grid;grid-template-columns:1fr 300px;gap:25px;padding:25px 40px 40px;max-width:1400px;margin:auto;}
+
+/* search bar */
+.big-search{
+    display:flex;background:#fff;border:2px solid #c4b5fd;border-radius:30px;overflow:hidden;
+    margin-bottom:25px;
+}
+.big-search input{flex:1;border:none;outline:none;padding:14px 22px;font-size:14px;font-family:inherit;}
+.big-search button{
+    background:var(--primary);color:#fff;border:none;padding:0 30px;font-weight:600;cursor:pointer;
+    font-family:inherit;font-size:14px;
+}
+.big-search button:hover{background:var(--primary-2);}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 15px;}
+.section-title h2{margin:0;font-size:20px;}
+.section-title a{font-size:13px;font-weight:600;color:var(--primary);cursor:pointer;}
+
+/* category tiles */
+.categories{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-bottom:30px;}
+.cat{
+    border-radius:14px;padding:16px 8px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;
+    border:2px solid transparent;transition:.25s;position:relative;
+}
+.cat .ic{font-size:30px;display:block;margin-bottom:8px;}
+.cat:hover,.cat.active{transform:translateY(-4px);border-color:var(--primary-2);box-shadow:0 6px 14px rgba(0,0,0,0.1);}
+.c1{background:#ede9fe;} .c2{background:#fef3c7;} .c3{background:#dbeafe;} .c4{background:#d1fae5;}
+.c5{background:#fee2e2;} .c6{background:#f3e8ff;} .c7{background:#dcfce7;}
+
+/* scheme cards */
+.scheme-container{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.scheme-card{
+    background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--border);
+    box-shadow:0 3px 10px rgba(0,0,0,0.05);position:relative;transition:.25s;
+    display:flex;flex-direction:column;
+}
+.scheme-card:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(91,33,182,0.15);}
+.scheme-top{display:flex;gap:12px;align-items:flex-start;}
+.scheme-logo{
+    min-width:54px;height:54px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:28px;background:var(--soft);
+}
+.scheme-card h3{margin:0 0 4px;font-size:15px;}
+.scheme-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.4;}
+.tags-row{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;flex:1;align-items:flex-end;}
+.tag{background:var(--soft);color:var(--primary);font-size:11px;padding:3px 9px;border-radius:10px;font-weight:500;}
+.card-footer{display:flex;justify-content:flex-end;margin-top:10px;}
+.know-btn{
+    background:var(--primary);color:#fff;border:none;border-radius:8px;padding:7px 14px;
+    font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;
+}
+.know-btn:hover{background:var(--primary-2);}
+.top-pick{
+    position:absolute;top:-8px;right:12px;background:#dcfce7;color:#15803d;font-size:11px;
+    font-weight:600;padding:3px 10px;border-radius:10px;
+}
+.empty{grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{display:flex;flex-direction:column;gap:18px;}
+.highlights{
+    background:linear-gradient(160deg,#5b21b6,#7c3aed);color:#fff;border-radius:16px;padding:20px;
+}
+.highlights h3{margin:0 0 14px;font-size:17px;}
+.highlights ul{list-style:none;padding:0;margin:0 0 16px;font-size:13px;}
+.highlights li{margin-bottom:9px;}
+.highlights li::before{content:"✔";margin-right:8px;color:#a7f3d0;}
+.highlights button{
+    width:100%;background:#fff;color:var(--primary);border:none;border-radius:20px;padding:10px;
+    font-weight:600;cursor:pointer;font-family:inherit;
+}
+.quick{background:#fff;border-radius:16px;padding:18px;border:1px solid var(--border);}
+.quick h3{margin:0 0 12px;font-size:16px;}
+.quick a{
+    display:flex;justify-content:space-between;font-size:12.5px;padding:9px 0;
+    border-bottom:1px solid #f1f1f5;color:#374151;
+}
+.quick a:last-child{border-bottom:none;}
+.quick a:hover{color:var(--primary);}
+.quiz{
+    background:linear-gradient(160deg,#6d28d9,#8b5cf6);color:#fff;border-radius:16px;padding:18px;
+}
+.quiz h4{margin:0 0 6px;font-size:14px;}
+.quiz p{margin:0 0 12px;font-size:12px;opacity:.9;}
+.quiz button{
+    background:#fff;color:var(--primary);border:none;border-radius:16px;padding:8px 16px;
+    font-weight:600;font-size:12px;cursor:pointer;font-family:inherit;
 }
 
-header.navbar {
-    background:#111827;
-    color:white;
-    padding:15px 60px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1100px){
+    .page{grid-template-columns:1fr;}
+    .categories{grid-template-columns:repeat(4,1fr);}
+    .hero-right{display:none;}
 }
-
-header.navbar .logo {
-    margin:0;
-}
-
-header.navbar nav a {
-    color:white;
-    margin-left:20px;
-    text-decoration:none;
-    font-weight:500;
-}
-
-header.navbar nav a:hover {
-    text-decoration:underline;
-}
-
-.scheme-section {
-    padding:30px 40px;
-}
-
-.scheme-section h1 {
-    text-align:center;
-    margin-bottom:20px;
-    color:#111827;
-}
-
-.search-box {
-    text-align:center;
-    margin-bottom:30px;
-}
-
-.search-box input, .search-box select, .search-box button {
-    padding:10px;
-    border-radius:5px;
-    border:1px solid #ccc;
-    margin-right:5px;
-}
-
-.search-box input { width:200px; }
-.search-box select { width:180px; }
-.search-box button { background:#2563eb; color:white; border:none; cursor:pointer; }
-
-.scheme-container {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.scheme-card {
-    background:white;
-    padding:15px;
-    border-radius:12px;
-    text-align:center;
-    box-shadow:0 4px 10px rgba(0,0,0,0.1);
-    transition:0.3s;
-    position:relative;
-}
-
-.scheme-card.highlight {
-    border:2px solid #16a34a;
-}
-
-.scheme-card:hover {
-    transform:translateY(-5px);
-}
-
-.scheme-card h3 {
-    margin-bottom:10px;
-    color:#111827;
-}
-
-.scheme-card p {
-    font-size:14px;
-    color:gray;
-    height:60px;
-    overflow:hidden;
-}
-
-.scheme-card button {
-    margin-top:10px;
-    padding:6px 10px;
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
-    background:#16a34a;
-    color:white;
-}
-
-.scheme-card .badge {
-    position:absolute;
-    top:10px;
-    right:10px;
-    background:#16a34a;
-    color:white;
-    padding:3px 6px;
-    font-size:12px;
-    border-radius:4px;
-}
-
-@media(max-width:900px){
+@media(max-width:800px){
     .scheme-container{grid-template-columns:repeat(2,1fr);}
+    .hero{padding-left:20px;padding-right:20px;}
+    .page{padding:20px;}
 }
-
-@media(max-width:600px){
+@media(max-width:560px){
     .scheme-container{grid-template-columns:1fr;}
-    .search-box input, .search-box select{width:70%; margin-bottom:5px;}
-    .search-box button{width:50%;}
+    .categories{grid-template-columns:repeat(2,1fr);}
+    .hero h1{font-size:26px;}
+    .emblem{display:none;}
 }
-#chat-toggle {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, #7c3aed, #ec4899);
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 28px;
-            cursor: pointer;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-            z-index: 3000;
-        }
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
 
-        #chatbot {
-            position: fixed;
-            bottom: 90px;
-            right: 20px;
-            width: 340px;
-            height: 470px;
-            background: #ffffff;
-            border-radius: 18px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            z-index: 3000;
-            transition: all 0.3s ease;
-        }
-
-        .chatbot-hidden {
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(20px);
-        }
-
-        .chat-header {
-            background: linear-gradient(45deg, #7c3aed, #ec4899);
-            color: white;
-            padding: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-        .close-btn {
-            background: transparent;
-            border: none;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .clear-btn {
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            color: white;
-            padding: 4px 10px;
-            border-radius: 6px;
-            margin-right: 8px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        .clear-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        #chat-box {
-            flex: 1;
-            overflow-y: auto;
-            padding: 12px;
-            background: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .user-message,
-        .bot-message {
-            max-width: 85%;
-            padding: 10px 12px;
-            border-radius: 14px;
-            font-size: 14px;
-            line-height: 1.4;
-            word-wrap: break-word;
-        }
-
-        .user-message {
-            align-self: flex-end;
-            background: #7c3aed;
-            color: white;
-            border-bottom-right-radius: 4px;
-        }
-
-        .bot-message {
-            align-self: flex-start;
-            background: #e2e8f0;
-            color: #0f172a;
-            border-bottom-left-radius: 4px;
-        }
-
-        .chat-input-area {
-            display: flex;
-            border-top: 1px solid #ddd;
-            background: white;
-        }
-
-        #userInput {
-            flex: 1;
-            border: none;
-            padding: 12px;
-            font-size: 14px;
-            outline: none;
-            color: #111827;
-        }
-
-        .chat-input-area button {
-            border: none;
-            padding: 12px 16px;
-            background: #ff7a00;
-            color: white;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .chat-input-area button:hover {
-            background: #e96d00;
-        }
+.logo-img {
+  height: 56px;   /* adjust to fit your navbar */
+  width: auto;
+  display: block;
+}
 </style>
 </head>
 
-<body>
+<body class="theme-light">
 
-<header class="navbar">
-<h2 class="logo">StartSmart AI</h2>
-    <nav>
+<!-- NAVBAR (same on every page) -->
+<header class="sa-navbar">
+    <a href="Home.html" class="logo">
+  <img src="image/logo.png" alt="Startora AI" class="logo-img">
+</a>
+    <div class="sa-right">
+        <nav class="sa-links" id="saLinks">
             <a href="Home.html">Home</a>
-            <a href="learn.html">Learn with AI</a>
-            <a href="books.html">Books</a>
-            <a href="finance.html">Finance</a>
-            <a href="schemes.html">Schemes</a>
-            <a href="aboutus.html">About Us</a>
+            <a href="Learn.html">Learn with AI</a>
+            <a href="Books.html">Books</a>
+            <a href="Finance.html">Finance</a>
+            <a href="Schemes.html" class="active">Schemes</a>
+            <a href="Aboutus.html">About Us</a>
         </nav>
+        <div class="sa-avatar" title="Profile">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7z"/></svg>
+        </div>
+        <button class="sa-toggle" onclick="document.getElementById('saLinks').classList.toggle('open')">☰</button>
+    </div>
 </header>
 
-<section class="scheme-section">
-<h1>Indian Startup & Business Government Schemes</h1>
-
-<div class="search-box">
-<input type="text" id="schemeSearch" placeholder="Search schemes...">
-<select id="categoryFilter">
-    <option value="">All Categories</option>
-    <option value="startup">Startup</option>
-    <option value="finance">Finance</option>
-    <option value="technology">Technology</option>
-    <option value="skill">Skill Development</option>
-    <option value="innovation">Innovation</option>
-</select>
-<button id="searchBtn">Search</button>
-</div>
-
-<div class="scheme-container" id="schemeContainer">
-<!-- Scheme cards dynamically inserted here -->
-</div>
+<!-- HERO -->
+<section class="hero">
+    <span class="hashtag">#StartupIndia</span>
+    <div class="hero-left">
+        <div class="emblem">🏛️</div>
+        <div>
+            <h1>India Startup &amp; Business <span>Government Schemes</span></h1>
+            <p class="sub">Discover, Apply &amp; Grow with Government Support</p>
+            <div class="tags">Startup India &nbsp;•&nbsp; Make in India &nbsp;•&nbsp; Atmanirbhar Bharat</div>
+        </div>
+    </div>
+    <div class="hero-right">
+        <div class="quote">Your Dream.<br>Government's Support!</div>
+        <div class="badge-si">💡 STARTUP INDIA</div>
+    </div>
 </section>
 
+<!-- MAIN -->
+<main class="page">
+    <div>
+        <!-- Search -->
+        <div class="big-search">
+            <input type="text" id="schemeSearch" placeholder="Search for schemes (e.g. Startup India, Mudra Loan, Skill Development...)">
+            <button id="searchBtn">🔍 Search</button>
+        </div>
+
+        <!-- Categories -->
+        <div class="section-title"><h2>🔲 Browse by Category</h2></div>
+        <div class="categories" id="categoryTiles">
+            <div class="cat c1" data-cat="startup"><span class="ic">🚀</span>Startups &amp; Innovation</div>
+            <div class="cat c2" data-cat="finance"><span class="ic">🪙</span>Financial Schemes</div>
+            <div class="cat c3" data-cat="technology"><span class="ic">💻</span>Technology &amp; Digital India</div>
+            <div class="cat c4" data-cat="skill"><span class="ic">🎓</span>Skills Development</div>
+            <div class="cat c5" data-cat="msme"><span class="ic">🏪</span>MSME &amp; Business</div>
+            <div class="cat c6" data-cat="women"><span class="ic">👩‍💼</span>Women Entrepreneurship</div>
+            <div class="cat c7" data-cat="others"><span class="ic">📄</span>Others Schemes</div>
+        </div>
+
+        <!-- Schemes -->
+        <div class="section-title">
+            <h2>⭐ Popular Government Schemes</h2>
+            <a id="viewAll">View All Categories →</a>
+        </div>
+        <div class="scheme-container" id="schemeContainer"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="highlights">
+            <h3>🏆 Schemes Highlights</h3>
+            <ul>
+                <li>Financial Support &amp; Subsidies</li>
+                <li>Easy Online Application</li>
+                <li>Guidance &amp; Resources</li>
+                <li>For Startups, MSMEs &amp; More</li>
+            </ul>
+            <button id="exploreAll">Explore All Benefits →</button>
+        </div>
+
+        <div class="quick">
+            <h3>🔗 Quick Links</h3>
+            <a href="https://msme.gov.in" target="_blank">Ministry of Micro, Small &amp; Medium Enterprises (MSME) <span>↗</span></a>
+            <a href="https://www.startupindia.gov.in" target="_blank">Startup India Portal <span>↗</span></a>
+            <a href="https://www.nif.org.in" target="_blank">National Innovation Foundation <span>↗</span></a>
+            <a href="https://www.skillindiadigital.gov.in" target="_blank">Skill India <span>↗</span></a>
+        </div>
+
+        <div class="quiz">
+            <h4>💡 Not sure which scheme is right for you?</h4>
+            <p>Ask our AI chatbot or take the Scheme Advisor Quiz!</p>
+            <button onclick="askAboutSchemes()">Ask AI →</button>
+        </div>
+    </aside>
+</main>
+
+<!-- FOOTER (same on every page) -->
+<footer class="sa-footer">
+    <div class="sa-footer-grid">
+        <div>
+            <div class="f-brand">🚀 Startora AI</div>
+            <p class="f-tag">Learn • Plan • Grow</p>
+            <p class="f-desc">An AI-powered platform that helps new entrepreneurs learn, plan and manage their startup, all in one place.</p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <ul>
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="learn.html">Learn with AI</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="finance.html">Finance</a></li>
+                <li><a href="schemes.html">Schemes</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>What you get</h3>
+            <ul>
+                <li>🤖 AI tutor with quizzes</li>
+                <li>📚 Business books search</li>
+                <li>📊 Income and expense tracker</li>
+                <li>🏛️ Government schemes guide</li>
+            </ul>
+        </div>
+        <div class="f-connect">
+            <h3>Connect</h3>
+            <p>Designed and built by <b>Madhuri Gulbhile</b></p>
+            <div class="sa-social">
+                <a href="https://github.com/madhurigulbhile" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/madhurigulbhile" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </div>
+    <div class="sa-footer-bottom">© 2026 Startora AI &nbsp;•&nbsp; Made with 💜 in India</div>
+</footer>
+
+<div id="site-header"></div>
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
 <script>
-// Sample government schemes dataset
+/* =====================================================
+   SCHEMES DATA + PAGE LOGIC
+   ===================================================== */
 const schemes = [
-    {name:"Startup India", desc:"Support for startups through funding, tax benefits and mentorship.", category:"startup", recommended:true, link:"https://www.startupindia.gov.in"},
-    {name:"MUDRA Loan", desc:"Loans up to ₹10 lakh for small businesses.", category:"finance", recommended:false, link:"https://www.mudra.org.in"},
-    {name:"Stand Up India", desc:"Loans for women and SC/ST entrepreneurs.", category:"startup", recommended:true, link:"#"},
-    {name:"Digital India", desc:"Support for technology driven startups.", category:"technology", recommended:false, link:"#"},
-    {name:"Atal Innovation Mission", desc:"Promotes innovation and entrepreneurship among students and startups.", category:"innovation", recommended:true, link:"#"},
-    {name:"Pradhan Mantri Kaushal Vikas Yojana", desc:"Skill development program for youth.", category:"skill", recommended:false, link:"#"},
-    {name:"Make in India", desc:"Support for manufacturing startups and entrepreneurship.", category:"startup", recommended:false, link:"#"},
-    {name:"MSME Development Scheme", desc:"Support for small and medium enterprises across India.", category:"finance", recommended:true, link:"#"},
+    {name:"Startup India Scheme", desc:"Support for startups, innovation and growth.", icon:"🚀", category:"startup", tags:["Startups","Innovation"], topPick:true, link:"https://www.startupindia.gov.in"},
+    {name:"PMMY (Mudra Loan)", desc:"Collateral-free loans for small businesses.", icon:"₹", category:"finance", tags:["Finance","MSME"], link:"https://www.mudra.org.in"},
+    {name:"Digital India Initiative", desc:"Promoting digital technology and online services.", icon:"🌐", category:"technology", tags:["Technology","Digital Growth"], link:"https://www.digitalindia.gov.in"},
+    {name:"Skill India Mission", desc:"Enhance your skills for a better career.", icon:"🎓", category:"skill", tags:["Skills","Employment"], link:"https://www.skillindiadigital.gov.in"},
+    {name:"Atal Innovation Mission", desc:"Support for innovators & entrepreneurs.", icon:"💡", category:"startup", tags:["Innovation","Startup"], link:"https://aim.gov.in"},
+    {name:"Stand-Up India Scheme", desc:"Encouraging women & SC/ST entrepreneurs.", icon:"👩‍💼", category:"women", tags:["Women","Entrepreneurship"], link:"https://www.standupmitra.in"},
+    {name:"Make in India", desc:"Support for manufacturing startups and entrepreneurship.", icon:"🏭", category:"msme", tags:["Manufacturing","Startup"], link:"https://www.makeinindia.com"},
+    {name:"MSME Development Scheme", desc:"Support for small and medium enterprises across India.", icon:"🏪", category:"msme", tags:["MSME","Business"], link:"https://msme.gov.in"},
+    {name:"Credit Guarantee Scheme", desc:"Collateral-free credit cover for startups and MSMEs.", icon:"🛡️", category:"finance", tags:["Finance","Startup"], link:"https://www.startupindia.gov.in"}
 ];
 
-// Function to display schemes
-function displaySchemes(list) {
+const POPULAR_COUNT = 6;
+let activeCategory = "";
+
+function displaySchemes(list){
     const container = document.getElementById("schemeContainer");
     container.innerHTML = "";
 
     if(list.length === 0){
-        container.innerHTML = "<p>No schemes found. Try another search.</p>";
+        container.innerHTML = '<div class="empty">No schemes found. Try another search.</div>';
         return;
     }
 
-    list.forEach(scheme => {
+    list.forEach(s => {
         const card = document.createElement("div");
         card.className = "scheme-card";
-        if(scheme.recommended) card.classList.add("highlight");
-
         card.innerHTML = `
-            <h3>${scheme.name}</h3>
-            <p>${scheme.desc}</p>
-            ${scheme.recommended ? '<div class="badge">Recommended</div>' : ''}
-            <button onclick="window.open('${scheme.link}','_blank')">Learn More</button>
+            ${s.topPick ? '<div class="top-pick">Top Pick 🔥</div>' : ''}
+            <div class="scheme-top">
+                <div class="scheme-logo">${s.icon}</div>
+                <div>
+                    <h3>${s.name}</h3>
+                    <p>${s.desc}</p>
+                </div>
+            </div>
+            <div class="tags-row">${s.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+            <div class="card-footer">
+                <button class="know-btn">Know More →</button>
+            </div>
         `;
+        card.querySelector(".know-btn").addEventListener("click", () => window.open(s.link, "_blank"));
         container.appendChild(card);
     });
 }
 
-// Search function
-function searchSchemes() {
+function searchSchemes(){
     const query = document.getElementById("schemeSearch").value.trim().toLowerCase();
-    const category = document.getElementById("categoryFilter").value;
-
-    const filtered = schemes.filter(s => 
-        (s.name.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query)) &&
-        (category === "" || s.category === category)
+    const filtered = schemes.filter(s =>
+        (s.name.toLowerCase().includes(query) ||
+         s.desc.toLowerCase().includes(query) ||
+         s.tags.join(" ").toLowerCase().includes(query)) &&
+        (activeCategory === "" || s.category === activeCategory)
     );
-
-    // Show recommended schemes first
-    filtered.sort((a,b)=> (b.recommended === true) - (a.recommended === true));
-
     displaySchemes(filtered);
 }
 
-// Add event listener
-document.getElementById("searchBtn").addEventListener("click", searchSchemes);
-document.getElementById("schemeSearch").addEventListener("keypress", function(e){
-    if(e.key === "Enter") searchSchemes();
-});
-document.getElementById("categoryFilter").addEventListener("change", searchSchemes);
+function setCategory(cat){
+    activeCategory = cat;
+    document.querySelectorAll(".cat").forEach(c => c.classList.toggle("active", c.dataset.cat === cat));
+    searchSchemes();
+}
 
-// Load top recommended schemes on page load
-window.onload = function(){
-    const topSchemes = schemes.filter(s => s.recommended || s.category === "startup" || s.category === "finance");
-    topSchemes.sort((a,b)=> (b.recommended === true) - (a.recommended === true));
-    displaySchemes(topSchemes);
-};
+document.getElementById("searchBtn").addEventListener("click", searchSchemes);
+document.getElementById("schemeSearch").addEventListener("keypress", e => { if(e.key === "Enter") searchSchemes(); });
+document.querySelectorAll(".cat").forEach(c => {
+    c.addEventListener("click", () => setCategory(activeCategory === c.dataset.cat ? "" : c.dataset.cat));
+});
+document.getElementById("viewAll").addEventListener("click", () => { document.getElementById("schemeSearch").value = ""; setCategory(""); displaySchemes(schemes); });
+document.getElementById("exploreAll").addEventListener("click", () => { document.getElementById("schemeSearch").value = ""; setCategory(""); displaySchemes(schemes); });
+
+window.addEventListener("load", () => displaySchemes(schemes.slice(0, POPULAR_COUNT)));
+
+/* "Ask AI" button in the quiz card opens the chatbot with a starter question */
+function askAboutSchemes(){
+    var t = document.getElementById("chat-toggle");
+    if(t){ t.click(); }
+    var inp = document.getElementById("userInput");
+    if(inp){
+        inp.value = "Which Indian government scheme is best for a new startup like mine? Ask me what you need to know.";
+        inp.focus();
+    }
+}
+
+
 </script>
 
-<div id="chat-toggle" onclick="toggleChatbot()">💬</div>
+<!-- Same chatbot as the Home page -->
+<script src="js/layout.js"></script>
 
-    <div id="chatbot" class="chatbot-hidden">
-        <div class="chat-header">
-            <span>🤖 StartSmart AI</span>
-            <div>
-                <button class="clear-btn" onclick="clearChats()">Clear</button>
-                <button class="close-btn" onclick="toggleChatbot()">✖</button>
-            </div>
-        </div>
-
-        <div id="chat-box">
-            <div class="bot-message">Hello! Ask me about startup ideas, finance,books, business schemes or business planning.</div>
-        </div>
-
-        <div class="chat-input-area">
-            <input type="text" id="userInput" placeholder="Ask your question..." />
-            <button onclick="sendMessage()">Send</button>
-        </div>
-    </div>
-
-    <script>
-        function toggleChatbot() {
-            const chatbot = document.getElementById("chatbot");
-            chatbot.classList.toggle("chatbot-hidden");
-        }
-
-        function saveChats() {
-            const chatBox = document.getElementById("chat-box");
-            localStorage.setItem("startsmart_chat", chatBox.innerHTML);
-        }
-
-        function loadChats() {
-            const savedChats = localStorage.getItem("startsmart_chat");
-            const chatBox = document.getElementById("chat-box");
-
-            if (savedChats) {
-                chatBox.innerHTML = savedChats;
-            } else {
-                chatBox.innerHTML = `<div class="bot-message">Hello! Ask me about startup ideas, finance, or business planning.</div>`;
+<script>
+(function () {
+    function rename() {
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+            if (/StartSmart AI|Startup AI/.test(node.nodeValue)) {
+                node.nodeValue = node.nodeValue.replace(/StartSmart AI|Startup AI/g, "Startora AI");
             }
-
-            chatBox.scrollTop = chatBox.scrollHeight;
         }
-
-        function clearChats() {
-            localStorage.removeItem("startsmart_chat");
-            const chatBox = document.getElementById("chat-box");
-            chatBox.innerHTML = `<div class="bot-message">Hello! Ask me about startup ideas, finance, or business planning.</div>`;
-        }
-
-        async function sendMessage() {
-            const inputEl = document.getElementById("userInput");
-            const chatBox = document.getElementById("chat-box");
-            const input = inputEl.value.trim();
-
-            if (!input) return;
-
-            const userMsg = document.createElement("div");
-            userMsg.className = "user-message";
-            userMsg.textContent = input;
-            chatBox.appendChild(userMsg);
-
-            inputEl.value = "";
-            chatBox.scrollTop = chatBox.scrollHeight;
-            saveChats();
-
-            const loadingMsg = document.createElement("div");
-            loadingMsg.className = "bot-message";
-            loadingMsg.textContent = "Typing...";
-            chatBox.appendChild(loadingMsg);
-            chatBox.scrollTop = chatBox.scrollHeight;
-            saveChats();
-
-            try {
-                const res = await fetch("http://localhost:5000/chat", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({ message: input })
-                });
-
-                const data = await res.json();
-                loadingMsg.textContent = data.reply || "No response from AI.";
-            } catch (error) {
-                loadingMsg.textContent = "Error connecting to chatbot server.";
-            }
-
-            chatBox.scrollTop = chatBox.scrollHeight;
-            saveChats();
-        }
-
-        document.addEventListener("DOMContentLoaded", function () {
-            loadChats();
-
-            document.getElementById("userInput").addEventListener("keypress", function (e) {
-                if (e.key === "Enter") {
-                    sendMessage();
-                }
-            });
-        });
-    </script>
+    }
+    rename();
+    new MutationObserver(rename).observe(document.body, {childList: true, subtree: true});
+})();
+</script>
+<script src="js/profile.js"></script>
+<script src="js/brand.js"></script>
 </body>
 </html>

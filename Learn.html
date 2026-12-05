@@ -3,162 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Learn with AI - StartSmart AI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>Learn with AI - Startora AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme-light.css">
+  <link rel="stylesheet" href="css/learn.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <!-- common.css must come AFTER the other css files so the shared navbar style wins -->
+  <link rel="stylesheet" href="common.css">
+  <style>
+    /* hide the old navbar that js/layout.js injects (we use the shared navbar below) */
+    #site-header { display: none !important; }
+  </style>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
-
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-
-    body { background: linear-gradient(135deg, #0f172a, #1e293b); color: white; min-height: 100vh; }
-
-    header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 20px 60px; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px);
-    }
-    header h2 { color: white; }
-    nav a { margin: 0 15px; color: #cbd5f5; text-decoration: none; }
-    nav a:hover, nav a.active { color: white; }
-
-    .main { max-width: 1100px; margin: 40px auto; padding: 20px; }
-    .hero-box { text-align: center; margin-bottom: 30px; }
-    .hero-box h1 { font-size: 38px; margin-bottom: 10px; }
-    .hero-box p { color: #cbd5f5; font-size: 17px; }
-
-    .learn-layout { display: grid; grid-template-columns: 300px 1fr; gap: 25px; margin-top: 30px; }
-
-    .topics, .chat-section {
-      background: rgba(255, 255, 255, 0.06); border-radius: 18px; padding: 20px;
-      backdrop-filter: blur(10px); box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
-    .topics h3, .chat-section h3 { margin-bottom: 15px; }
-
-    .topic-btn {
-      width: 100%; margin-bottom: 12px; padding: 12px; border: none; border-radius: 10px;
-      background: linear-gradient(45deg, #7c3aed, #ec4899); color: white; cursor: pointer; font-size: 14px;
-    }
-    .topic-btn:hover { opacity: 0.9; }
-    .topic-btn.active { outline: 2px solid #fff; }
-
-    #chat-box {
-      height: 420px; overflow-y: auto; border-radius: 12px; padding: 15px; margin-bottom: 15px;
-      background: rgba(15, 23, 42, 0.6);
-    }
-
-    .msg { max-width: 88%; margin-bottom: 14px; padding: 12px 16px; border-radius: 14px; line-height: 1.6; font-size: 14.5px; }
-    .msg.user { margin-left: auto; background: linear-gradient(45deg, #7c3aed, #ec4899); white-space: pre-wrap; }
-    .msg.ai { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); color: #e2e8f0; }
-    .msg.ai h1, .msg.ai h2, .msg.ai h3 { font-size: 16px; margin: 10px 0 6px; color: #fff; }
-    .msg.ai p { margin-bottom: 8px; }
-    .msg.ai ul, .msg.ai ol { margin: 6px 0 8px 20px; }
-    .msg.ai strong { color: #fff; }
-    .msg.ai code { background: rgba(0,0,0,0.35); padding: 1px 6px; border-radius: 5px; }
-
-    #quiz-box {
-      display: none; margin-bottom: 15px; padding: 16px; border-radius: 12px;
-      background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.4);
-    }
-    #quiz-box h4 { margin-bottom: 12px; line-height: 1.5; }
-    .quiz-meta { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
-    .quiz-feedback { margin: 10px 0; font-size: 14px; line-height: 1.5; }
-    .quiz-opt {
-      display: block; width: 100%; text-align: left; margin-bottom: 8px; padding: 10px 14px;
-      border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.06); color: #fff; cursor: pointer;
-    }
-    .quiz-opt:hover:not(:disabled) { background: rgba(255,255,255,0.14); }
-    .quiz-opt.correct { background: #166534; border-color: #22c55e; }
-    .quiz-opt.wrong { background: #7f1d1d; border-color: #ef4444; }
-
-    .input-row { display: flex; gap: 10px; margin-bottom: 12px; }
-    #userInput { flex: 1; padding: 12px; border-radius: 10px; border: none; outline: none; color: black; }
-
-    .send-btn, .small-btn {
-      border: none; cursor: pointer; border-radius: 10px; color: white;
-      background: linear-gradient(45deg, #7c3aed, #ec4899); padding: 12px 18px;
-    }
-    .send-btn:disabled, .small-btn:disabled { opacity: .5; cursor: not-allowed; }
-    .small-btn { padding: 10px 14px; font-size: 13px; }
-    .quick-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-
-    footer { text-align: center; padding: 25px; color: #94a3b8; margin-top: 30px; }
-
-    @media (max-width: 900px) {
-      .learn-layout { grid-template-columns: 1fr; }
-      header { flex-direction: column; gap: 10px; padding: 20px; }
-      .hero-box h1 { font-size: 28px; }
-    }
-  </style>
 </head>
-<body>
+<body class="theme-light page-learn">
 
-  <header>
-    <h2>StartSmart AI</h2>
-    <nav>
-      <a href="home.html">Home</a>
-      <a href="learn.html" class="active">Learn with AI</a>
-      <a href="books.html">Books</a>
-      <a href="finance.html">Finance</a>
-      <a href="schemes.html">Schemes</a>
-      <a href="aboutus.html">About Us</a>
-    </nav>
-  </header>
-
-  <div class="main">
-    <div class="hero-box">
-      <h1>Learn Business Model Development with AI</h1>
-      <p>Study step by step with lessons, examples, quizzes, and practice.</p>
-    </div>
-
-    <div class="learn-layout">
-      <div class="topics">
-        <h3>Topics</h3>
-        <div id="topic-list"></div>
+  <!-- NAVBAR (same on every page) -->
+  <div class="sa-navbar">
+    <a href="Home.html" class="logo">
+  <img src="image/logo.png" alt="Startora AI" class="logo-img">
+</a>
+    <div class="sa-right">
+      <div class="sa-links" id="saLinks">
+        <a href="Home.html">Home</a>
+        <a href="Learn.html" class="active">Learn with AI</a>
+        <a href="Books.html">Books</a>
+        <a href="Finance.html">Finance</a>
+        <a href="Schemes.html">Schemes</a>
+        <a href="Aboutus.html">About Us</a>
       </div>
-
-      <div class="chat-section">
-        <h3>AI Tutor</h3>
-        <div id="chat-box" aria-live="polite"></div>
-        <div id="quiz-box"></div>
-
-        <div class="input-row">
-          <input type="text" id="userInput" maxlength="500" placeholder="Ask something about business model development..." />
-          <button class="send-btn" id="sendBtn">Send</button>
-        </div>
-
-        <div class="quick-buttons">
-          <button class="small-btn" id="btnStart">Start</button>
-          <button class="small-btn" id="btnExample">Example</button>
-          <button class="small-btn" id="btnQuiz">Quiz</button>
-          <button class="small-btn" id="btnNext">Next topic</button>
-          <button class="small-btn" id="btnClear">Clear chat</button>
-        </div>
+      <div class="sa-avatar" title="Profile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7z"/></svg>
       </div>
+      <button class="sa-toggle" onclick="document.getElementById('saLinks').classList.toggle('open')">☰</button>
     </div>
   </div>
 
-  <footer>
-    <p>© 2026 StartSmart AI | Learn with AI</p>
-  </footer>
+  <!-- kept so js/layout.js still works (chatbot etc.); it stays hidden -->
+  <div id="site-header"></div>
+
+  <main class="container wide">
+
+    <!-- Banner -->
+    <section class="learn-banner">
+      <div class="banner-left">
+        <div class="banner-cap">🎓</div>
+        <div>
+          <h1>Learn with <span>AI</span></h1>
+          <h2>Build Business Model Development with AI</h2>
+          <p>Study step by step with lessons, examples, quizzes and practice.</p>
+        </div>
+      </div>
+      <div class="banner-right">
+        <div class="banner-quote">Turn Your Idea Into a Successful Startup!</div>
+        <img class="banner-bot" src="image/ai-bot.svg" alt="Friendly AI assistant">
+      </div>
+    </section>
+
+    <div class="learn-grid">
+
+      <!-- Left: topics -->
+      <aside class="panel topics-panel">
+        <h3>📚 Learning Topics</h3>
+        <div id="topic-list"></div>
+        <div class="next-card">
+          <small id="nextSub">Your next topic</small>
+          <b id="nextTitle">1. Introduction</b>
+          <button id="btnContinue">Continue →</button>
+        </div>
+      </aside>
+
+      <!-- Center: chat -->
+      <section class="panel chat-card">
+        <div class="chat-inner">
+        <div class="chat-head">
+          <div class="avatar b"><img src="image/ai-bot.svg" alt=""></div>
+          <div class="who"><b>Startora AI Assistant</b><span>Your Learning Buddy</span></div>
+          <div class="topic-chip" id="topicChip">Topic: Introduction</div>
+        </div>
+
+        <div id="chat-box" aria-live="polite"></div>
+        <div id="quiz-box"></div>
+
+        <div class="pills">
+          <button class="pill primary" id="btnStart">▶ Start</button>
+          <button class="pill" id="btnExample">💡 Example</button>
+          <button class="pill" id="btnQuiz">❓ Quiz</button>
+          <button class="pill" id="btnNext">➜ Next Topic</button>
+          <button class="pill" id="btnClear">🗑 Clear Chat</button>
+        </div>
+
+        <div class="ask">
+          <input type="text" id="userInput" maxlength="500" placeholder="Ask anything about Business Model Development..." />
+          <button class="send-btn" id="sendBtn" aria-label="Send">➤</button>
+        </div>
+        <div class="hint">💡 Try: "Give me an example of a business model" or click Quiz to test yourself</div>
+        </div>
+      </section>
+
+      <!-- Right: progress, resources, quiz, tip -->
+      <aside class="side">
+        <div class="panel">
+          <h3>📈 Your Learning Progress</h3>
+          <div class="progress-top"><span class="progress-note" id="progressNote">0 of 7 topics studied</span><b id="progressPct">0%</b></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-note">Open every topic to complete the track.</div>
+        </div>
+
+        <div class="panel">
+          <h3>📖 Quick Resources</h3>
+          <a class="res-link" href="Books.html"><span>📚</span><span>Browse business books</span><span>→</span></a>
+          <a class="res-link" href="Schemes.html"><span>🏛️</span><span>Government schemes</span><span>→</span></a>
+          <a class="res-link" href="Finance.html"><span>📊</span><span>Track your finances</span><span>→</span></a>
+        </div>
+
+        <div class="panel quiz-card">
+          <h3>💡 Test Your Knowledge</h3>
+          <p>Take a quick quiz to check what you've learned on the selected topic!</p>
+          <button class="btn-white" id="btnQuizCard">Start Quiz →</button>
+          <div class="score" id="quizScore"></div>
+        </div>
+
+        <div class="panel tip-card">
+          <h3>🌿 Pro Tip</h3>
+          <p>Ask specific questions like: <a id="tipLink">"Give me a step-by-step plan to start a small online business."</a></p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- userdata.js MUST come before layout.js and before the page script below -->
+  <script src="js/userdata.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/footer.js"></script>
+
+  <!-- Temporary: shows "Startora AI" in the footer/chatbot until js/layout.js is updated. -->
+  <script>
+    (function () {
+      function rename() {
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+          if (/StartSmart AI|Startup AI/.test(node.nodeValue)) {
+            node.nodeValue = node.nodeValue.replace(/StartSmart AI|Startup AI/g, "Startora AI");
+          }
+        }
+      }
+      rename();
+      new MutationObserver(rename).observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
 
   <script>
-    const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
-    // After deploy: if your backend is on a different URL, put it here instead of "".
-    const API_BASE = IS_LOCAL ? "http://localhost:5000" : "";
-    const STORE_KEY = "learn_ai_chat_v2";
+    // Same host as the page, so the login cookie is sent. (window.API_BASE is set by js/layout.js)
+    const API_BASE = window.API_BASE !== undefined ? window.API_BASE : "http://" + location.hostname + ":5000";
     const MAX_STORED = 40;
 
     const TOPICS = [
-      { label: "Introduction",           prompt: "Teach me business model development from basics" },
-      { label: "Idea vs Business Model", prompt: "Explain business idea vs business model" },
-      { label: "Customer Segments",      prompt: "Teach me customer segments with a simple example" },
-      { label: "Value Proposition",      prompt: "Teach me value proposition with a simple example" },
-      { label: "Revenue Streams",        prompt: "Teach me revenue streams simply, with an example" },
-      { label: "Cost Structure",         prompt: "Explain cost structure simply, with an example" },
-      { label: "Business Model Canvas",  prompt: "Explain the business model canvas simply, block by block" },
+      { label: "Introduction",           icon: "💡", prompt: "Teach me business model development from basics" },
+      { label: "Idea vs Business Model", icon: "⚖️", prompt: "Explain business idea vs business model" },
+      { label: "Customer Segments",      icon: "👥", prompt: "Teach me customer segments with a simple example" },
+      { label: "Value Proposition",      icon: "🎁", prompt: "Teach me value proposition with a simple example" },
+      { label: "Revenue Streams",        icon: "💰", prompt: "Teach me revenue streams simply, with an example" },
+      { label: "Cost Structure",         icon: "🧾", prompt: "Explain cost structure simply, with an example" },
+      { label: "Business Model Canvas",  icon: "🗺️", prompt: "Explain the business model canvas simply, block by block" },
     ];
 
     const $ = (id) => document.getElementById(id);
@@ -168,13 +181,57 @@
     let topicIndex = 0;
     let busy = false;
     let quiz = { q: null, score: 0, asked: 0 };
+    let doneTopics = []; // indexes of topics the learner has opened
+    let canSave = false; // true only after THIS user's data loaded from the server
 
-    /* ---------- storage (JSON only, never raw HTML) ---------- */
+    /* ---------- storage: saved on the server for the logged-in user ---------- */
     function save() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(messages.slice(-MAX_STORED))); } catch {}
+      if (!canSave) return;
+      UserData.set("learning", { done: doneTopics, messages: messages.slice(-MAX_STORED) });
     }
-    function load() {
-      try { messages = JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch { messages = []; }
+    function saveProgress() { save(); }
+
+    async function load() {
+      const r = await UserData.get("learning");
+      if (!r.loggedIn) { window.location.href = "login.html"; return false; }
+      if (r.error) {
+        alert("Could not load your learning data. Is the backend running? Progress will not be saved until it loads.");
+        return true;
+      }
+      canSave = true;
+      const v = r.value || {};
+      messages   = Array.isArray(v.messages) ? v.messages : [];
+      doneTopics = Array.isArray(v.done) ? v.done : [];
+      return true;
+    }
+
+    /* ---------- progress ---------- */
+    function updateProgress() {
+      const pct = Math.round((doneTopics.length / TOPICS.length) * 100);
+      $("progressFill").style.width = pct + "%";
+      $("progressPct").textContent = pct + "%";
+      $("progressNote").textContent = `${doneTopics.length} of ${TOPICS.length} topics studied`;
+      document.querySelectorAll("#topic-list .topic-item").forEach((b, i) => {
+        const tick = b.querySelector(".tick");
+        if (tick) tick.textContent = doneTopics.includes(i) ? "✓" : "";
+      });
+      updateNext();
+    }
+
+    function updateNext() {
+      const next = TOPICS.findIndex((_, i) => !doneTopics.includes(i));
+      const btn = $("btnContinue");
+      if (next === -1) {
+        $("nextSub").textContent = "All topics opened 🎉";
+        $("nextTitle").textContent = "Test yourself with a quiz";
+        btn.textContent = "Start Quiz →";
+        btn.onclick = startQuiz;
+      } else {
+        $("nextSub").textContent = "Your next topic";
+        $("nextTitle").textContent = `${next + 1}. ${TOPICS[next].label}`;
+        btn.textContent = "Continue →";
+        btn.onclick = () => selectTopic(next);
+      }
     }
 
     /* ---------- rendering ---------- */
@@ -184,11 +241,27 @@
     }
 
     function addBubble(role, content) {
+      const isUser = role === "user";
+      const row = document.createElement("div");
+      row.className = "row " + (isUser ? "user" : "ai");
+
+      const av = document.createElement("div");
+      av.className = "avatar " + (isUser ? "u" : "b");
+      if (isUser) {
+        av.textContent = "You";
+      } else {
+        const im = document.createElement("img");
+        im.src = "image/ai-bot.svg"; im.alt = "";
+        av.appendChild(im);
+      }
+
       const el = document.createElement("div");
-      el.className = "msg " + (role === "user" ? "user" : "ai");
-      if (role === "user") el.textContent = content;        // no HTML parsing
-      else el.innerHTML = renderMarkdown(content);          // sanitized markdown
-      chatBox.appendChild(el);
+      el.className = "msg " + (isUser ? "user" : "ai");
+      if (isUser) el.textContent = content;               // no HTML parsing
+      else el.innerHTML = renderMarkdown(content);        // sanitized markdown
+
+      row.append(av, el);
+      chatBox.appendChild(row);
       chatBox.scrollTop = chatBox.scrollHeight;
       return el;
     }
@@ -197,7 +270,7 @@
       chatBox.innerHTML = "";
       if (!messages.length) {
         addBubble("assistant",
-          "## Welcome 👋\nI'm your **StartSmart AI** tutor. I'll teach you business model development step by step.\n\n- Pick a topic on the left\n- Or ask me anything below");
+          "## Welcome 👋\nI'm your **Startora AI** tutor. I'll teach you business model development step by step.\n\n- Pick a topic on the left\n- Or ask me anything below");
         return;
       }
       messages.forEach((m) => addBubble(m.role, m.content));
@@ -246,21 +319,26 @@
       const list = $("topic-list");
       TOPICS.forEach((t, i) => {
         const b = document.createElement("button");
-        b.className = "topic-btn";
-        b.textContent = t.label;
+        b.className = "topic-item";
+
+        const ic = document.createElement("span"); ic.className = "ti"; ic.textContent = t.icon;
+        const lb = document.createElement("span"); lb.textContent = `${i + 1}. ${t.label}`;
+        const tk = document.createElement("span"); tk.className = "tick";
+        b.append(ic, lb, tk);
+
         b.onclick = () => selectTopic(i);
         list.appendChild(b);
       });
-      const q = document.createElement("button");
-      q.className = "topic-btn";
-      q.textContent = "Quiz";
-      q.onclick = startQuiz;
-      list.appendChild(q);
     }
 
     function selectTopic(i) {
       topicIndex = i;
-      document.querySelectorAll("#topic-list .topic-btn").forEach((b, idx) => b.classList.toggle("active", idx === i));
+      document.querySelectorAll("#topic-list .topic-item").forEach((b, idx) => b.classList.toggle("active", idx === i));
+      $("topicChip").textContent = "Topic: " + TOPICS[i].label;
+
+      if (!doneTopics.includes(i)) { doneTopics.push(i); saveProgress(); }
+      updateProgress();
+
       hideQuiz();
       send(TOPICS[i].prompt);
     }
@@ -268,10 +346,15 @@
     /* ---------- quiz: one question at a time, answer hidden until clicked ---------- */
     function hideQuiz() { quizBox.style.display = "none"; quizBox.innerHTML = ""; }
 
+    function updateQuizScore() {
+      $("quizScore").textContent = quiz.asked ? `Score: ${quiz.score}/${quiz.asked}` : "";
+    }
+
     async function startQuiz() {
       if (busy) return;
       quizBox.style.display = "block";
       quizBox.textContent = "Preparing a question...";
+      quizBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       try {
         const res = await fetch(`${API_BASE}/api/ai/quiz`, {
           method: "POST",
@@ -286,7 +369,7 @@
         const p = document.createElement("p");
         p.textContent = "Could not generate a question right now. ";
         const retry = document.createElement("button");
-        retry.className = "small-btn"; retry.textContent = "Try again"; retry.onclick = startQuiz;
+        retry.className = "pill primary"; retry.textContent = "Try again"; retry.onclick = startQuiz;
         quizBox.append(p, retry);
       }
     }
@@ -316,6 +399,7 @@
       const q = quiz.q;
       const ok = chosen === q.correctIndex;
       quiz.asked++; if (ok) quiz.score++;
+      updateQuizScore();
 
       quizBox.querySelectorAll(".quiz-opt").forEach((b, i) => {
         b.disabled = true;
@@ -328,29 +412,37 @@
       fb.textContent = (ok ? "Correct! " : "Not quite. ") + (q.explanation || "");
 
       const next = document.createElement("button");
-      next.className = "small-btn"; next.textContent = "Next question"; next.onclick = startQuiz;
+      next.className = "pill primary"; next.textContent = "Next question"; next.onclick = startQuiz;
       const done = document.createElement("button");
-      done.className = "small-btn"; done.style.marginLeft = "8px"; done.textContent = "Finish";
-      done.onclick = () => { hideQuiz(); quiz = { q: null, score: 0, asked: 0 }; };
+      done.className = "pill"; done.style.marginLeft = "8px"; done.textContent = "Finish";
+      done.onclick = () => { hideQuiz(); quiz = { q: null, score: 0, asked: 0 }; updateQuizScore(); };
 
       quizBox.append(fb, next, done);
     }
 
     /* ---------- init ---------- */
-    document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", async () => {
       buildTopics();
-      load();
-      renderAll();
 
       sendBtn.onclick = () => send(input.value);
       input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(input.value); });
 
-      $("btnStart").onclick   = () => selectTopic(0);
-      $("btnExample").onclick = () => send(`Give me one simple real-world example of ${TOPICS[topicIndex].label}`);
-      $("btnQuiz").onclick    = startQuiz;
-      $("btnNext").onclick    = () => selectTopic(Math.min(topicIndex + 1, TOPICS.length - 1));
-      $("btnClear").onclick   = () => { messages = []; save(); hideQuiz(); renderAll(); };
+      $("btnStart").onclick    = () => selectTopic(0);
+      $("btnExample").onclick  = () => send(`Give me one simple real-world example of ${TOPICS[topicIndex].label}`);
+      $("btnQuiz").onclick     = startQuiz;
+      $("btnQuizCard").onclick = startQuiz;
+      $("btnNext").onclick     = () => selectTopic(Math.min(topicIndex + 1, TOPICS.length - 1));
+      $("btnClear").onclick    = () => { messages = []; save(); hideQuiz(); renderAll(); };
+      $("tipLink").onclick     = () => { input.value = "Give me a step-by-step plan to start a small online business."; input.focus(); };
+
+      // load THIS user's progress and chat from the server, then draw the page
+      const ok = await load();
+      if (!ok) return;
+      updateProgress();
+      renderAll();
     });
   </script>
+  <script src="js/profile.js"></script>
+  <script src="js/brand.js"></script>
 </body>
 </html>

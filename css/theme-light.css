@@ -1,0 +1,54 @@
+/* Startora AI - light purple theme
+   Use: add class="theme-light" on <body> and load this file AFTER css/style.css.
+   Only pages with this class change, so other pages keep working until we update them. */
+
+body.theme-light {
+  --bg1: #fbfaff;
+  --bg2: #f1ecff;
+  --text: #1e1b4b;
+  --muted: #4b5563;
+  --dim: #6b7280;
+  --accent: #6d28d9;
+  --accent2: #8b5cf6;
+  --grad: linear-gradient(135deg, #6d28d9, #8b5cf6);
+  --glass: #ffffff;
+  --line: #e6e0f7;
+  --shadow: 0 8px 24px rgba(109, 40, 217, 0.12);
+  color: var(--text);
+}
+
+.theme-light :focus-visible { outline: 2px solid var(--accent); }
+.theme-light .container.wide { max-width: 1240px; }
+
+/* Header */
+.theme-light .site-header {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 14px rgba(109, 40, 217, 0.08);
+}
+.theme-light .brand { color: var(--accent); font-weight: 700; }
+.theme-light .site-nav a { color: #374151; font-weight: 500; }
+.theme-light .site-nav a:hover { color: var(--accent); background: #f3efff; }
+.theme-light .site-nav a.active { color: #fff; background: var(--grad); box-shadow: none; }
+.theme-light .nav-toggle { color: var(--accent); }
+.theme-light .profile-btn { background: #f3efff; border-color: var(--line); color: var(--accent); }
+.theme-light .profile-card { background: #fff; border-color: var(--line); box-shadow: var(--shadow); }
+
+/* Buttons and cards */
+.theme-light .btn { box-shadow: 0 6px 16px rgba(109, 40, 217, 0.25); }
+.theme-light .btn:hover { box-shadow: 0 8px 22px rgba(109, 40, 217, 0.4); }
+.theme-light .btn-outline {
+  display: inline-block; padding: 10px 22px; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid var(--accent); color: var(--accent); background: #fff; font-weight: 500; transition: .2s;
+}
+.theme-light .btn-outline:hover { background: #f3efff; }
+.theme-light .card { box-shadow: var(--shadow); }
+
+/* Footer */
+.theme-light .site-footer { background: #fff; border-top: 1px solid var(--line); }
+.theme-light .site-footer a:hover { color: var(--accent); }
+
+/* Floating chatbot */
+.theme-light #chatbot { background: #fff; border-color: var(--line); box-shadow: 0 12px 30px rgba(109, 40, 217, 0.2); }
+.theme-light .cb-msg.ai { background: #f3efff; color: var(--text); }
+.theme-light .cb-form { border-top-color: var(--line); }
+.theme-light .cb-form input { background: #fff; }

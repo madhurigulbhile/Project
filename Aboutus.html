@@ -1,316 +1,358 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | StartSmart AI</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        /* RESET & GLOBAL */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Startora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{
+    --primary:#5b21b6;
+    --primary-2:#7c3aed;
+    --soft:#ede9fe;
+    --bg:#f5f3ff;
+    --text:#1e1b4b;
+    --muted:#4b5563;
+    --border:#e9e5ff;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);}
+a{text-decoration:none;color:inherit;}
+.wrap{max-width:1200px;margin:auto;padding:0 30px;}
+section{padding:60px 0;}
+.eyebrow{
+    display:inline-block;background:var(--soft);color:var(--primary);font-size:13px;font-weight:600;
+    padding:6px 16px;border-radius:20px;margin-bottom:14px;
+}
+h2.title{font-size:34px;margin:0 0 12px;line-height:1.25;}
+h2.title span{color:var(--primary-2);}
+.lead{color:var(--muted);font-size:16px;line-height:1.8;}
 
-        body {
-            background: #f4f6f9;
-            color: #111827;
-        }
+/* ---------- HERO ---------- */
+.hero{
+    background:linear-gradient(120deg,#ede9fe 0%,#ddd6fe 55%,#f5f3ff 100%);
+    padding:70px 0 80px;position:relative;overflow:hidden;
+}
+.hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;background:rgba(124,58,237,0.12);
+}
+.hero::before{width:320px;height:320px;top:-120px;right:-80px;}
+.hero::after{width:200px;height:200px;bottom:-90px;left:8%;}
+.hero .wrap{position:relative;z-index:2;text-align:center;max-width:850px;}
+.hero h1{font-size:46px;margin:0 0 16px;line-height:1.2;}
+.hero h1 span{color:var(--primary-2);}
+.hero p{font-size:17px;color:var(--muted);line-height:1.8;margin:0 auto 26px;max-width:660px;}
+.btn{
+    display:inline-block;padding:13px 28px;border-radius:30px;font-weight:600;font-size:15px;
+    transition:.25s;margin:4px;
+}
+.btn.primary{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;box-shadow:0 8px 18px rgba(124,58,237,0.35);}
+.btn.primary:hover{transform:translateY(-3px);}
+.btn.ghost{background:#fff;color:var(--primary);border:2px solid #c4b5fd;}
+.btn.ghost:hover{background:var(--soft);}
 
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: 0.3s;
-        }
+/* ---------- ABOUT ---------- */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center;}
+.about-img{position:relative;}
+.about-img img{
+    width:100%;height:430px;object-fit:cover;border-radius:24px;display:block;
+    box-shadow:0 20px 40px rgba(91,33,182,0.25);
+}
+.about-img::before{
+    content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:24px;
+    background:linear-gradient(135deg,#c4b5fd,#f5d0fe);z-index:-1;
+}
+.about-text p{color:var(--muted);line-height:1.85;font-size:15.5px;margin:0 0 14px;}
 
-        /* HEADER */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 60px;
-            background: #14213d;
-            color: white;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+/* ---------- FEATURES ---------- */
+.features-bg{background:#fff;}
+.center{text-align:center;max-width:700px;margin:0 auto 40px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.feat{
+    background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:26px 20px;
+    transition:.25s;text-align:center;
+}
+.feat:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(91,33,182,0.15);background:#fff;}
+.feat .ic{
+    width:62px;height:62px;border-radius:18px;margin:0 auto 14px;display:flex;align-items:center;
+    justify-content:center;font-size:30px;
+}
+.f1 .ic{background:#ede9fe;} .f2 .ic{background:#fef3c7;} .f3 .ic{background:#dcfce7;} .f4 .ic{background:#dbeafe;}
+.feat h3{margin:0 0 8px;font-size:17px;}
+.feat p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.7;}
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 22px;
-            font-weight: bold;
-        }
+/* ---------- STEPS ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s;}
+.step{
+    background:#fff;border:1px solid var(--border);border-radius:18px;padding:28px 24px;position:relative;
+    box-shadow:0 4px 14px rgba(91,33,182,0.06);
+}
+.step::before{
+    counter-increment:s;content:counter(s);position:absolute;top:-18px;left:24px;width:38px;height:38px;
+    border-radius:50%;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(124,58,237,0.35);
+}
+.step h3{margin:8px 0 8px;font-size:18px;}
+.step p{margin:0;color:var(--muted);font-size:14px;line-height:1.7;}
 
-        .logo img {
-            width: 35px;
-        }
+/* ---------- VISION ---------- */
+.vision{
+    background:linear-gradient(135deg,#1e1b4b,#3b1d7a);color:#fff;border-radius:28px;padding:50px;
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative;overflow:hidden;
+}
+.vision::after{
+    content:"";position:absolute;width:260px;height:260px;border-radius:50%;
+    background:rgba(167,139,250,0.15);right:-80px;top:-80px;
+}
+.vision h2{margin:0 0 14px;font-size:30px;}
+.vision p{color:#ddd6fe;line-height:1.85;font-size:15px;margin:0 0 12px;}
+.vision .mission{background:rgba(255,255,255,0.08);border-radius:20px;padding:26px;position:relative;z-index:2;}
+.vision .mission h3{margin:0 0 10px;font-size:20px;color:#fff;}
+.vision ul{margin:0;padding:0;list-style:none;}
+.vision li{color:#ddd6fe;font-size:14.5px;margin-bottom:12px;display:flex;gap:10px;line-height:1.6;}
+.vision-left{position:relative;z-index:2;}
 
-        nav a {
-            margin-left: 25px;
-            font-size: 18px;
-            color: white;
-        }
+/* ---------- BUILDER + CTA ---------- */
+.builder{
+    background:#fff;border:1px solid var(--border);border-radius:24px;padding:34px 40px;
+    display:flex;align-items:center;gap:26px;box-shadow:0 8px 24px rgba(91,33,182,0.08);
+}
+.builder .av{
+    width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);
+    color:#fff;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.builder h3{margin:0 0 4px;font-size:20px;}
+.builder small{color:var(--primary-2);font-weight:600;}
+.builder p{margin:8px 0 0;color:var(--muted);font-size:14.5px;line-height:1.7;}
+.cta{text-align:center;padding-top:20px;}
+.cta h2{font-size:30px;margin:0 0 10px;}
+.cta p{color:var(--muted);margin:0 0 20px;}
 
-        nav a:hover {
-            color: #00c3ff;
-        }
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1000px){
+    .grid4{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:1fr;gap:34px;}
+    .about,.vision{grid-template-columns:1fr;}
+    .hero h1{font-size:36px;}
+}
+@media(max-width:600px){
+    .wrap{padding:0 18px;}
+    .grid4{grid-template-columns:1fr;}
+    .vision{padding:30px 22px;}
+    .builder{flex-direction:column;text-align:center;padding:28px 22px;}
+    h2.title{font-size:27px;}
+    .hero h1{font-size:30px;}
+    .about-img img{height:320px;}
+}
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
 
-        /* HERO */
-        .hero {
-            height: 350px;
-            width: 100%;
-            background: url('aboutimage.jpeg') center/cover no-repeat;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            padding-left: 60px;
-            position: relative;
-        }
-
-        .hero::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-        }
-
-        .hero-text {
-            position: relative;
-            z-index: 2;
-            color: white;
-        }
-
-        .hero-text h1 {
-            font-size: 48px;
-        }
-
-        /* ABOUT SECTION */
-        .about-section {
-            padding: 60px 10%;
-        }
-
-        .about-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            align-items: flex-start;
-        }
-
-        .about-text {
-            flex: 1;
-            min-width: 300px;
-        }
-
-        .about-text img {
-            width: 350px;
-            height: 350px;
-            float: left;
-            margin-right: 15px;
-            border-radius: 12px;
-        }
-
-        .about-text h2 {
-            margin-bottom: 20px;
-            font-size: 32px;
-        }
-
-        .about-text p {
-            line-height: 1.7;
-            margin-bottom: 15px;
-            color: #444;
-            font-size: 17px;
-        }
-
-        /* VISION SECTION */
-        .vision-section {
-            padding: 40px 10%;
-        }
-
-        .vision-card {
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-            background: white;
-            text-align: center;
-        }
-
-        .vision-card h2 {
-            margin-bottom: 20px;
-            font-size: 28px;
-        }
-
-        .vision-card p {
-            line-height: 1.7;
-            color: #444;
-        }
-
-        /* FOOTER */
-        .footer {
-            background: #14213d;
-            color: white;
-            padding: 40px 10%;
-            margin-top: 60px;
-        }
-
-        .footer-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 40px;
-        }
-
-        .footer-section {
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .footer-logo {
-            color: #ff7a00;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        .footer-section h3 {
-            color: #ff7a00;
-            margin-bottom: 10px;
-        }
-
-        .footer-section ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .footer-section ul li {
-            margin: 8px 0;
-        }
-
-        .footer-section ul li a {
-            color: white;
-            transition: 0.3s;
-        }
-
-        .footer-section ul li a:hover {
-            color: #ff7a00;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            margin-top: 30px;
-            padding-top: 15px;
-            font-size: 14px;
-        }
-
-        /* MEDIA QUERIES */
-        @media (max-width: 900px) {
-            .about-text img {
-                width: 100%;
-                float: none;
-                margin: 0 0 15px 0;
-            }
-
-            .hero-text h1 {
-                font-size: 38px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            header {
-                padding: 15px 20px;
-            }
-
-            nav a {
-                font-size: 16px;
-                margin-left: 15px;
-            }
-        }
-    </style>
+.logo-img {
+  height: 56px;   /* adjust to fit your navbar */
+  width: auto;
+  display: block;
+}
+</style>
 </head>
-
 <body>
 
-    <header>
-        <div class="logo">
-            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Logo">
-            <h2>StartSmart AI</h2>
-        </div>
-           <nav>
+<!-- NAVBAR (same on every page) -->
+<header class="sa-navbar">
+    <a href="Home.html" class="logo">
+  <img src="image/logo.png" alt="Startora AI" class="logo-img">
+</a>
+    <div class="sa-right">
+        <nav class="sa-links" id="saLinks">
             <a href="Home.html">Home</a>
-            <a href="learn.html">Learn with AI</a>
-            <a href="books.html">Books</a>
-            <a href="finance.html">Finance</a>
-            <a href="schemes.html">Schemes</a>
-            <a href="aboutus.html">About Us</a>
+            <a href="Learn.html">Learn with AI</a>
+            <a href="Books.html">Books</a>
+            <a href="Finance.html">Finance</a>
+            <a href="Schemes.html">Schemes</a>
+            <a href="Aboutus.html" class="active">About Us</a>
         </nav>
-    </header>
+        <div class="sa-avatar" title="Profile">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7z"/></svg>
+        </div>
+        <button class="sa-toggle" onclick="document.getElementById('saLinks').classList.toggle('open')">☰</button>
+    </div>
+</header>
 
-    <!-- ABOUT SECTION -->
-    <section class="about-section">
-        <div class="about-container">
-            <div class="about-text">
-                <h2>About Our Platform</h2>
-                <img src="image/1.jpeg" alt="About Image">
-                <p>Our platform is an AI-powered startup support system designed to help aspiring entrepreneurs learn,
-                    plan, and manage their businesses more effectively.</p>
-                <p>It combines AI-based mentorship, government schemes information, and financial insights into one
-                    easy-to-use platform.</p>
-                <p>The system integrates an AI chatbot that answers questions on Business Model Development (BDM),
-                    startup planning, funding opportunities, and entrepreneurship with clear and beginner-friendly
-                    guidance.</p>
-                <p>Users can explore recommended business books, access government schemes, and manage basic financial
-                    records to make informed decisions and turn ideas into successful ventures.</p>
+<!-- HERO -->
+<section class="hero">
+    <div class="wrap">
+        <span class="eyebrow">🚀 About Startora AI</span>
+        <h1>Turning Ideas into <span>Successful Startups</span></h1>
+        <p>Startora AI is an AI-powered startup support platform that helps aspiring entrepreneurs learn, plan and grow, all in one place.</p>
+        <a href="learn.html" class="btn primary">Start Learning</a>
+        <a href="#vision" class="btn ghost">Our Vision</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+    <div class="wrap about">
+        <div class="about-img">
+            <img src="image/about-startup.svg" alt="Startup growth illustration">
+        </div>
+        <div class="about-text">
+            <span class="eyebrow">Who we are</span>
+            <h2 class="title">About Our <span>Platform</span></h2>
+            <p>Our platform is an AI-powered startup support system designed to help aspiring entrepreneurs learn, plan, and manage their businesses more effectively.</p>
+            <p>It combines AI-based mentorship, government schemes information, and financial insights into one easy-to-use platform.</p>
+            <p>The system integrates an AI chatbot that answers questions on Business Model Development (BDM), startup planning, funding opportunities, and entrepreneurship with clear and beginner-friendly guidance.</p>
+            <p>Users can explore recommended business books, access government schemes, and manage basic financial records to make informed decisions and turn ideas into successful ventures.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-bg">
+    <div class="wrap">
+        <div class="center">
+            <span class="eyebrow">What you get</span>
+            <h2 class="title">Everything a Startup <span>Needs</span></h2>
+            <p class="lead">Four powerful tools, one simple platform.</p>
+        </div>
+        <div class="grid4">
+            <a href="learn.html" class="feat f1">
+                <div class="ic">🤖</div>
+                <h3>AI Tutor &amp; Quizzes</h3>
+                <p>Ask anything about startups and test your knowledge with quick quizzes.</p>
+            </a>
+            <a href="books.html" class="feat f2">
+                <div class="ic">📚</div>
+                <h3>Business Books</h3>
+                <p>Search and explore recommended books to build your business mindset.</p>
+            </a>
+            <a href="finance.html" class="feat f3">
+                <div class="ic">📊</div>
+                <h3>Finance Tracker</h3>
+                <p>Record income and expenses and see smart insights about your money.</p>
+            </a>
+            <a href="schemes.html" class="feat f4">
+                <div class="ic">🏛️</div>
+                <h3>Government Schemes</h3>
+                <p>Discover funding and support schemes available for Indian entrepreneurs.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+    <div class="wrap">
+        <div class="center">
+            <span class="eyebrow">How it works</span>
+            <h2 class="title">Learn • Plan • <span>Grow</span></h2>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <h3>Learn</h3>
+                <p>Understand business basics with the AI tutor, quizzes and handpicked books.</p>
+            </div>
+            <div class="step">
+                <h3>Plan</h3>
+                <p>Find the right government schemes and funding options for your idea.</p>
+            </div>
+            <div class="step">
+                <h3>Grow</h3>
+                <p>Track your finances, watch your progress and make smarter decisions.</p>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- VISION SECTION -->
-    <section class="vision-section">
-        <div class="vision-card">
-            <h2>Our Vision</h2>
-            <p>We aim to empower aspiring entrepreneurs and small business owners with AI-driven guidance, financial
-                insights, and access to government support, making business planning simple, actionable, and accessible
-                to everyone.</p>
-            <p>Through continuous innovation, we strive to build a reliable and accessible digital ecosystem that
-                simplifies entrepreneurship, encourages innovation, and helps startups grow sustainably in the modern
-                digital economy.</p>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-section">
-                <h2 class="footer-logo">SmartStartAI</h2>
+<!-- VISION -->
+<section id="vision" style="padding-top:20px;">
+    <div class="wrap">
+        <div class="vision">
+            <div class="vision-left">
+                <h2>🌟 Our Vision</h2>
+                <p>We aim to empower aspiring entrepreneurs and small business owners with AI-driven guidance, financial insights, and access to government support, making business planning simple, actionable, and accessible to everyone.</p>
+                <p>Through continuous innovation, we strive to build a reliable and accessible digital ecosystem that simplifies entrepreneurship, encourages innovation, and helps startups grow sustainably in the modern digital economy.</p>
             </div>
-            <div class="footer-section">
-                <h3>Helpful Links</h3>
+            <div class="mission">
+                <h3>🎯 What we stand for</h3>
                 <ul>
-                    <li><a href="Dashboard.html">Home</a></li>
-                    <li><a href="Books.html">Books</a></li>
-                    <li><a href="Schemes.html">Schemes</a></li>
-                    <li><a href="Finance.html">Finance Tracker</a></li>
-                    <li><a href="Aboutus.html">About Us</a></li>
+                    <li><span>✔</span> Simple, beginner-friendly guidance</li>
+                    <li><span>✔</span> Access to government support for everyone</li>
+                    <li><span>✔</span> Smarter decisions through financial insights</li>
+                    <li><span>✔</span> Innovation that helps startups grow sustainably</li>
                 </ul>
             </div>
-            <div class="footer-section">
-                <h3>Contact Us</h3>
-                <p>Email: support@smartstartai.com</p>
-                <p>Phone: +91 9876543210</p>
+        </div>
+    </div>
+</section>
+
+<!-- BUILDER -->
+<section style="padding-top:10px;">
+    <div class="wrap">
+        <div class="builder">
+            <div class="av">M</div>
+            <div>
+                <h3>Madhuri Gulbhile</h3>
+                <small>Designer &amp; Developer</small>
+                <p>Startora AI was designed and built as an individual project to make entrepreneurship easier to learn and plan for.</p>
             </div>
         </div>
-        <div class="footer-bottom">© 2026 SmartStartAI | All Rights Reserved</div>
-    </footer>
+    </div>
+</section>
 
+<!-- CTA -->
+<section class="cta">
+    <div class="wrap">
+        <h2>Ready to start your journey?</h2>
+        <p>Ask the AI tutor your first startup question today.</p>
+        <a href="learn.html" class="btn primary">Learn with AI →</a>
+        <a href="finance.html" class="btn ghost">Open Finance Tracker</a>
+    </div>
+</section>
+
+<!-- FOOTER (same on every page) -->
+<footer class="sa-footer">
+    <div class="sa-footer-grid">
+        <div>
+            <div class="f-brand">🚀 Startora AI</div>
+            <p class="f-tag">Learn • Plan • Grow</p>
+            <p class="f-desc">An AI-powered platform that helps new entrepreneurs learn, plan and manage their startup, all in one place.</p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <ul>
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="learn.html">Learn with AI</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="finance.html">Finance</a></li>
+                <li><a href="schemes.html">Schemes</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>What you get</h3>
+            <ul>
+                <li>🤖 AI tutor with quizzes</li>
+                <li>📚 Business books search</li>
+                <li>📊 Income and expense tracker</li>
+                <li>🏛️ Government schemes guide</li>
+            </ul>
+        </div>
+        <div class="f-connect">
+            <h3>Connect</h3>
+            <p>Designed and built by <b>Madhuri Gulbhile</b></p>
+            <div class="sa-social">
+                <a href="https://github.com/madhurigulbhile" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/madhurigulbhile" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </div>
+    <div class="sa-footer-bottom">© 2026 Startora AI &nbsp;•&nbsp; Made with 💜 in India</div>
+</footer>
+<script src="js/profile.js"></script>
+<script src="js/brand.js"></script>
 </body>
-
 </html>

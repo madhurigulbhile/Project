@@ -1,0 +1,57 @@
+/* Startora AI footer styles (used with js/footer.js) */
+
+.pro-footer {
+  margin-top: 60px;
+  padding: 48px 40px 18px;
+  background: linear-gradient(135deg, #1e1b4b, #3b1d8f);
+  color: #e9e3ff;
+  border-radius: 28px 28px 0 0;
+}
+
+.pf-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr;
+  gap: 32px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.pf-logo { font-size: 22px; font-weight: 700; color: #fff; }
+.pf-tag { color: #c4b5fd !important; font-weight: 500; margin: 4px 0 10px; }
+
+.pro-footer p { font-size: 14px; line-height: 1.7; color: #d8d0f5; }
+.pro-footer h4 { color: #fff; margin-bottom: 12px; font-size: 16px; }
+.pro-footer ul { list-style: none; }
+.pro-footer li { margin: 8px 0; font-size: 14px; color: #d8d0f5; }
+
+.pro-footer a { color: #d8d0f5; transition: .2s; }
+.pro-footer li a:hover { color: #fff; padding-left: 4px; }
+
+.pf-social { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.pf-social a {
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  font-weight: 500;
+}
+.pf-social a:hover { background: #fff; color: #4c1d95; }
+
+.pf-bottom {
+  max-width: 1240px;
+  margin: 30px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: center;
+  font-size: 13px;
+  color: #b9aee6;
+}
+
+@media (max-width: 900px) {
+  .pro-footer { padding: 36px 22px 16px; }
+  .pf-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .pf-grid { grid-template-columns: 1fr; }
+}

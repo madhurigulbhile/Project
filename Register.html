@@ -3,114 +3,185 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Register | StartSmart AI</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
-<style>
-/* GLOBAL */
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
-body{height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#0f172a,#020617);color:white;}
-/* CARD */
-.register-card{width:420px;background:rgba(255,255,255,0.05);padding:40px;border-radius:16px;backdrop-filter:blur(15px);box-shadow:0 10px 30px rgba(0,0,0,0.4);text-align:center;}
-.register-card h2{margin-bottom:20px;}
-input, select{width:100%;padding:12px;margin:10px 0;border:none;border-radius:8px;outline:none;}
-button{width:100%;padding:12px;border:none;border-radius:8px;background:linear-gradient(45deg,#7c3aed,#ec4899);color:white;cursor:pointer;margin-top:10px;}
-button:hover{opacity:0.9;}
-.roles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
-.role{padding:6px 12px;border-radius:20px;border:1px solid #7c3aed;cursor:pointer;font-size:13px;}
-.role.active{background:#7c3aed;}
-#msg{margin-top:10px;font-size:14px;}
-a{color:#cbd5f5;text-decoration:none;font-size:14px;}
-a:hover{color:white;}
-</style>
+<title>Register | Startora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="auth.css">
 </head>
-
 <body>
-<div class="register-card">
-<h2>🚀 Create Account</h2>
 
-<form id="registerForm">
+<div class="auth-wrap">
 
-<input type="text" id="name" placeholder="Full Name" required>
-<input type="email" id="email" placeholder="Email" required>
-<input type="password" id="password" placeholder="Password" required>
-<input type="text" id="field" placeholder="Startup Field">
+    <!-- Brand panel -->
+    <aside class="auth-side">
+        <div>
+            <div class="brand">🚀 <div>Startora AI<small>Learn • Plan • Grow</small></div></div>
+            <h2 class="side-title">Start your startup journey today</h2>
+            <p class="side-text">Create a free account and get everything a new entrepreneur needs, all in one place.</p>
+            <ul class="perks">
+                <li><span class="pi">🎓</span>Step-by-step lessons and quizzes</li>
+                <li><span class="pi">📚</span>Free business books to read</li>
+                <li><span class="pi">📈</span>Track income, expenses and goals</li>
+                <li><span class="pi">🏛️</span>Find government schemes for startups</li>
+            </ul>
+        </div>
+        <div class="side-foot">© 2026 Startora AI</div>
+    </aside>
 
-<!-- ROLE -->
-<div class="roles">
-<div class="role">Startup</div>
-<div class="role">Investor</div>
-<div class="role">Mentor</div>
-<div class="role">Student</div>
-</div>
+    <!-- Form panel -->
+    <main class="auth-form">
+        <h1>Create account 🚀</h1>
+        <p class="sub">It only takes a minute.</p>
 
-<select id="experience">
-<option value="" disabled selected>Experience Level</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Experienced</option>
-</select>
+        <form id="registerForm" novalidate>
+            <div class="field">
+                <label for="name">Full name</label>
+                <div class="input-box"><span class="ic">👤</span>
+                    <input type="text" id="name" placeholder="Your full name" autocomplete="name" required>
+                </div>
+            </div>
 
-<button type="submit">Register</button>
-<p id="msg"></p>
-</form>
+            <div class="field">
+                <label for="email">Email</label>
+                <div class="input-box"><span class="ic">✉️</span>
+                    <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+            </div>
 
-<p style="margin-top:15px;">
-Already have account? <a href="login.html">Login</a>
-</p>
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="input-box"><span class="ic">🔒</span>
+                    <input type="password" id="password" placeholder="Create a password" autocomplete="new-password" required>
+                    <button type="button" class="eye" id="eyeBtn" aria-label="Show password">👁</button>
+                </div>
+                <div class="strength"><i id="strBar"></i></div>
+                <div class="strength-text" id="strText">Use 8+ characters with letters and numbers.</div>
+            </div>
+
+            <div class="field">
+                <label for="field">Startup field</label>
+                <div class="input-box"><span class="ic">💡</span>
+                    <input type="text" id="field" placeholder="e.g. EdTech, Food, Fashion">
+                </div>
+            </div>
+
+            <div class="field">
+                <label>I am a</label>
+                <div class="roles" id="roles">
+                    <button type="button" class="role">Startup</button>
+                    <button type="button" class="role">Investor</button>
+                    <button type="button" class="role">Mentor</button>
+                    <button type="button" class="role">Student</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="experience">Experience level</label>
+                <div class="input-box"><span class="ic">⭐</span>
+                    <select id="experience">
+                        <option value="" disabled selected>Select experience level</option>
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Experienced</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" id="regBtn">Create account</button>
+            <p class="msg" id="msg"></p>
+        </form>
+
+        <p class="switch">Already have an account? <a href="login.html">Login</a></p>
+    </main>
 </div>
 
 <script>
-// ROLE SELECT
-let roles = document.querySelectorAll(".role");
-let selectedRole = "";
-roles.forEach(role=>{
-  role.onclick = function(){
-    roles.forEach(r=>r.classList.remove("active"));
-    this.classList.add("active");
-    selectedRole = this.innerText;
-  }
-});
+const API = "http://" + location.hostname + ":5000";
+const $ = (id) => document.getElementById(id);
+function say(text, type){ const m = $("msg"); m.textContent = text; m.className = "msg " + (type || ""); }
 
-// REGISTER API
-document.getElementById("registerForm").addEventListener("submit", async function(e){
-e.preventDefault();
-const msg = document.getElementById("msg");
-
-// VALIDATION
-if(!selectedRole){msg.style.color="red"; msg.innerText="Please select a role!"; return;}
-if(!document.getElementById("experience").value){msg.style.color="red"; msg.innerText="Please select experience!"; return;}
-
-const user = {
-name: document.getElementById("name").value,
-email: document.getElementById("email").value,
-password: document.getElementById("password").value,
-field: document.getElementById("field").value,
-role: selectedRole,
-experience: document.getElementById("experience").value
+/* show / hide password */
+$("eyeBtn").onclick = () => {
+    const i = $("password");
+    i.type = i.type === "password" ? "text" : "password";
+    $("eyeBtn").textContent = i.type === "password" ? "👁" : "🙈";
 };
 
-try{
-const res = await fetch("http://localhost:5000/register",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify(user)
+/* password strength */
+$("password").addEventListener("input", () => {
+    const v = $("password").value;
+    let s = 0;
+    if (v.length >= 8) s++;
+    if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
+    if (/\d/.test(v)) s++;
+    if (/[^A-Za-z0-9]/.test(v)) s++;
+    const bar = $("strBar");
+    const levels = [
+        ["0%", "#e5e7eb", "Use 8+ characters with letters and numbers."],
+        ["25%", "#ef4444", "Weak password"],
+        ["50%", "#f59e0b", "Okay, add more variety"],
+        ["75%", "#22c55e", "Good password"],
+        ["100%", "#16a34a", "Strong password"]
+    ];
+    const l = v ? levels[Math.max(s, 1)] : levels[0];
+    bar.style.width = l[0]; bar.style.background = l[1];
+    $("strText").textContent = l[2];
 });
-const data = await res.json();
 
-if(data.message.toLowerCase().includes("success")){
-msg.style.color="lightgreen";
-msg.innerText = "Registration successful ✅";
-setTimeout(()=>{window.location.href = "login.html";},1500);
-}else{
-msg.style.color="red";
-msg.innerText = data.message;
-}
-}catch(error){
-msg.style.color="red";
-msg.innerText = "Server not running ❌";
-}
+/* role chips */
+let selectedRole = "";
+document.querySelectorAll(".role").forEach((r) => {
+    r.addEventListener("click", () => {
+        document.querySelectorAll(".role").forEach((x) => x.classList.remove("active"));
+        r.classList.add("active");
+        selectedRole = r.textContent.trim();
+    });
+});
+
+/* register */
+$("registerForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("name").value.trim();
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    const btn = $("regBtn");
+
+    if (!name || !email || !password) { say("Please fill in your name, email and password.", "error"); return; }
+    if (password.length < 6) { say("Password must be at least 6 characters.", "error"); return; }
+    if (!selectedRole) { say("Please select your role.", "error"); return; }
+    if (!$("experience").value) { say("Please select your experience level.", "error"); return; }
+
+    const user = {
+        name, email, password,
+        field: $("field").value.trim(),
+        role: selectedRole,
+        experience: $("experience").value
+    };
+
+    btn.disabled = true; btn.textContent = "Creating account...";
+    say("Please wait...", "info");
+
+    try {
+        const res = await fetch(API + "/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(user)
+        });
+        const data = await res.json().catch(() => ({}));
+        const text = (data.message || "").toLowerCase();
+
+        if (res.ok && (text.includes("success") || !text)) {
+            say("Registration successful ✅ Redirecting to login...", "success");
+            setTimeout(() => { window.location.href = "login.html"; }, 1500);
+        } else {
+            say(data.message || "Registration failed. Please try again.", "error");
+            btn.disabled = false; btn.textContent = "Create account";
+        }
+    } catch (err) {
+        say("Cannot reach the server. Is the backend running?", "error");
+        btn.disabled = false; btn.textContent = "Create account";
+    }
 });
 </script>
+<script src="js/brand.js"></script>
 </body>
 </html>

@@ -2,199 +2,756 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Manager | Startora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme-light.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="common.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+    --primary:#5b21b6;
+    --primary-2:#7c3aed;
+    --soft:#ede9fe;
+    --bg:#f5f3ff;
+    --text:#1e1b4b;
+    --muted:#6b7280;
+    --green:#16a34a;
+    --red:#e11d48;
+    --border:#e9e5ff;
+}
+/* hide the old navbar that js/layout.js injects (we use the shared navbar above) */
+#site-header{display:none !important;}
+#site-footer{display:none !important;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);}
 
+/* ---------- LAYOUT ---------- */
+.layout{display:grid;grid-template-columns:230px 1fr;gap:22px;padding:22px 30px;max-width:1500px;margin:auto;}
 
-<link rel="stylesheet" href="Finance.css">
+/* ---------- SIDEBAR ---------- */
+.side{
+    background:#fff;border-radius:18px;padding:20px 14px;border:1px solid var(--border);
+    align-self:start;position:sticky;top:96px;
+}
+.side-head{text-align:center;margin-bottom:18px;}
+.side-head .big{font-size:34px;}
+.side-head h2{margin:2px 0;font-size:20px;line-height:1.2;}
+.side-head small{color:var(--muted);font-size:12px;}
+.side-menu{display:flex;flex-direction:column;gap:4px;}
+.side-menu button{
+    display:flex;align-items:center;gap:12px;background:transparent;border:none;
+    padding:11px 14px;border-radius:12px;font-family:inherit;font-size:14px;font-weight:500;
+    color:var(--text);cursor:pointer;text-align:left;
+}
+.side-menu button:hover{background:var(--soft);}
+.side-menu button.active{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;}
+.side-menu .ic{width:22px;text-align:center;}
+.track{
+    margin-top:18px;background:linear-gradient(160deg,#ede9fe,#ddd6fe);border-radius:14px;
+    padding:14px;font-size:12px;color:#4c1d95;text-align:center;
+}
+.track .t{font-size:24px;}
+.track b{display:block;font-size:14px;margin:4px 0;}
+.track button{
+    margin-top:8px;background:var(--primary);color:#fff;border:none;padding:8px 16px;
+    border-radius:18px;font-weight:600;cursor:pointer;font-family:inherit;font-size:12px;
+}
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+/* ---------- MAIN ---------- */
+.main{min-width:0;}
+.hero{
+    background:linear-gradient(120deg,#ede9fe,#ddd6fe 60%,#f5f3ff);border-radius:20px;
+    padding:26px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    margin-bottom:18px;overflow:hidden;
+}
+.hero-left{display:flex;align-items:center;gap:22px;}
+.hero .money{font-size:78px;line-height:1;}
+.hero h1{margin:0 0 8px;font-size:30px;line-height:1.25;}
+.hero h1 span{color:var(--primary-2);}
+.hero p{margin:0;font-size:14px;max-width:430px;}
+.hero .quote{
+    background:#fff;border-radius:16px;padding:16px 22px;font-style:italic;font-size:20px;
+    font-weight:500;color:var(--primary-2);box-shadow:0 8px 20px rgba(91,33,182,0.15);white-space:nowrap;
+}
+
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px;}
+.stat{border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;}
+.stat .ico{
+    width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:24px;background:rgba(255,255,255,0.7);flex-shrink:0;
+}
+.stat small{font-size:13px;font-weight:500;display:block;}
+.stat .val{font-size:22px;font-weight:700;margin:2px 0;}
+.stat .chg{font-size:12px;font-weight:600;}
+.s1{background:#ede9fe;} .s2{background:#dcfce7;} .s3{background:#fee2e2;} .s4{background:#dbeafe;}
+.up{color:var(--green);} .down{color:var(--red);}
+
+/* panels */
+.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;}
+.panel h3{margin:0;font-size:17px;}
+.row2{display:grid;grid-template-columns:1.7fr 1fr 0.8fr;gap:16px;margin-bottom:18px;}
+.row3{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:16px;}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap;}
+.tabs{display:flex;gap:6px;}
+.tabs button{
+    border:1px solid #ddd6fe;background:#fff;border-radius:18px;padding:6px 16px;
+    font-family:inherit;font-size:13px;cursor:pointer;color:var(--text);
+}
+.tabs button.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.chart-wrap{position:relative;height:250px;}
+.donut-wrap{position:relative;height:190px;}
+.donut-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    pointer-events:none;font-size:12px;
+}
+.donut-center b{font-size:15px;}
+.legend{margin-top:12px;font-size:13px;}
+.legend div{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;}
+.legend span.pct{margin-left:auto;font-weight:600;}
+.qa{display:flex;flex-direction:column;gap:10px;}
+.qa button{
+    padding:13px;border-radius:12px;border:none;font-family:inherit;font-weight:600;font-size:14px;
+    cursor:pointer;transition:.2s;
+}
+.qa button:hover{transform:translateY(-2px);}
+.qa .q1{background:#dcfce7;color:#15803d;} .qa .q2{background:#fee2e2;color:#be123c;}
+.qa .q3,.qa .q4{background:#ede9fe;color:var(--primary);}
+
+/* transactions */
+.tx{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f3f0ff;font-size:13px;}
+.tx:last-child{border-bottom:none;}
+.tx .ti{
+    width:34px;height:34px;border-radius:10px;background:var(--soft);display:flex;
+    align-items:center;justify-content:center;flex-shrink:0;
+}
+.tx .nm{flex:1;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tx .am{font-weight:600;}
+.tx .dt{color:var(--muted);font-size:12px;}
+.pill{padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600;}
+.pill.income{background:#dcfce7;color:#15803d;} .pill.expense{background:#fee2e2;color:#be123c;}
+.link{color:var(--primary);font-weight:600;font-size:13px;cursor:pointer;background:none;border:none;font-family:inherit;}
+.del{background:none;border:none;cursor:pointer;color:#9ca3af;font-size:14px;}
+.del:hover{color:var(--red);}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:18px 0;}
+
+/* insights */
+.ins li{list-style:none;display:flex;gap:10px;font-size:13px;margin-bottom:10px;line-height:1.4;}
+.ins ul{padding:0;margin:0 0 12px;}
+.btn-p{
+    background:var(--primary);color:#fff;border:none;border-radius:20px;padding:11px 20px;
+    font-weight:600;cursor:pointer;font-family:inherit;font-size:13px;
+}
+.btn-p:hover{background:var(--primary-2);}
+
+/* goals */
+.goal{
+    background:linear-gradient(150deg,#6d28d9,#8b5cf6);color:#fff;border:none;
+    display:flex;flex-direction:column;justify-content:space-between;
+}
+.goal h3{color:#fff;}
+.goal p{font-size:13px;margin:8px 0 14px;opacity:.95;}
+.goal .btn-w{
+    background:#fff;color:var(--primary);border:none;border-radius:20px;padding:10px 20px;
+    font-weight:600;cursor:pointer;font-family:inherit;font-size:13px;align-self:flex-start;
+}
+.bar{background:rgba(255,255,255,0.3);height:10px;border-radius:6px;overflow:hidden;margin:6px 0;}
+.bar i{display:block;height:100%;background:#fde68a;border-radius:6px;}
+
+/* modal */
+.overlay{
+    position:fixed;inset:0;background:rgba(30,27,75,0.55);display:none;align-items:center;
+    justify-content:center;z-index:4000;padding:16px;
+}
+.overlay.show{display:flex;}
+.modal{
+    background:#fff;border-radius:18px;padding:24px;width:100%;max-width:420px;
+    max-height:90vh;overflow-y:auto;
+}
+.modal h3{margin:0 0 14px;font-size:18px;}
+.modal label{font-size:12px;font-weight:600;display:block;margin:10px 0 4px;}
+.modal input,.modal select{
+    width:100%;padding:10px 12px;border:1px solid #d8d2ff;border-radius:10px;font-family:inherit;font-size:14px;
+}
+.modal .acts{display:flex;gap:10px;margin-top:18px;justify-content:flex-end;}
+.btn-g{background:#f3f0ff;border:none;border-radius:20px;padding:10px 18px;cursor:pointer;font-family:inherit;font-weight:600;color:var(--primary);}
+
+/* responsive */
+@media(max-width:1200px){
+    .row2{grid-template-columns:1fr 1fr;}
+    .row2 .panel:first-child{grid-column:1/-1;}
+    .row3{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:1000px){
+    .layout{grid-template-columns:1fr;padding:16px;}
+    .side{position:static;}
+    .side-menu{flex-direction:row;flex-wrap:wrap;}
+    .track{display:none;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .hero .quote{display:none;}
+}
+@media(max-width:640px){
+    .stats,.row2,.row3{grid-template-columns:1fr;}
+    .hero .money{display:none;}
+    .hero h1{font-size:22px;}
+}
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-img {
+  height: 56px;   /* adjust to fit your navbar */
+  width: auto;
+  display: block;
+}
+</style>
 </head>
+<body class="theme-light">
 
-<body>
-
-<!-- Navbar -->
-
-<nav class="navbar">
-
-<h1 class="main-title">Finance Tracker</h1>
-
-<ul>
-<li><a href="Home.html">Home</a></li>
-<li><a href="Finance.html">Dashboard</a></li>
-<li><a href="records.html">Records</a></li>
-<li><a href="Reports.html">Reports</a></li>
-
-</ul>
-
-</nav>
-<section id="dashboard-section"></section>
-<section id="records-section"></section>
-<section id="charts-section"></section>
- 
-
-<!-- Hero Section -->
-
-<section class="hero">
-
-<div class="hero-text">
-
-<h1>Manage Your Business Finances</h1>
-
-<p>Track revenue, monitor expenses and analyze profit.</p>
-
-<div class="hero-buttons">
-<!-- <button class="btn1">Get Started</button>
-<button class="btn2">View Reports</button> -->
-<a href="Register.html" class="btn1">Get Started</a>
-<a href="Reports.html" class="btn2">View Reports</a>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- Navigation Cards -->
-
-<section class="cards">
-<a href="#dashboard-section" style="text-decoration: none; color: inherit;">
-<div class="card">
-<h3>Dashboard</h3>
-<p>View revenue & profit</p>
-</div>
-
-<a href="records.html" style="text-decoration: none; color: inherit;">
-<div class="card">
-<h3>Records</h3>
-<p>Add income & expenses</p>
-</div>
-
-<a href="Reports.html" style="text-decoration: none; color: inherit;">
-
-<div class="card">
-<h3>Reports</h3>
-<p>Visualize spending</p>
-</div>
-
-
-</section>
-
-
-<!-- Business Overview -->
-
-<section class="overview">
-
-<h2>Business Overview</h2>
-
-<div class="stats">
-
-<div class="stat revenue">
-<h3>Total Revenue</h3>
-<p id="totalRevenue">₹ 0</p>
-</div>
-
-<div class="stat expense">
-<h3>Total Expense</h3>
-<p id="totalExpense">₹ 0</p>
-</div>
-
-<div class=" stat Netprofit">
-<h3>Net Profit</h3>
-<p id="netProfit">₹ 0</p>
-</div>
-
-</div>
-<div class="charts">
-
-    <div class="chart-box">
-        <canvas id="lineChart"></canvas>
+<!-- ================= NAVBAR (same on every page) ================= -->
+<header class="sa-navbar">
+    <a href="Home.html" class="logo">
+  <img src="image/logo.png" alt="Startora AI" class="logo-img">
+</a>
+    <div class="sa-right">
+        <nav class="sa-links" id="saLinks">
+            <a href="Home.html">Home</a>
+            <a href="learn.html">Learn with AI</a>
+            <a href="books.html">Books</a>
+            <a href="finance.html" class="active">Finance</a>
+            <a href="schemes.html">Schemes</a>
+            <a href="aboutus.html">About Us</a>
+        </nav>
+        <div class="sa-avatar" title="Profile">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7z"/></svg>
+        </div>
+        <button class="sa-toggle" onclick="document.getElementById('saLinks').classList.toggle('open')">☰</button>
     </div>
+</header>
 
-    <div class="chart-box">
-        <canvas id="pieChart"></canvas>
+<!-- ================= PAGE ================= -->
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="side">
+        <div class="side-head">
+            <div class="big">📊</div>
+            <h2>Financial<br>Manager</h2>
+            <small>Track • Plan • Grow</small>
+        </div>
+        <div class="side-menu">
+            <button class="active" data-go="top"><span class="ic">🏠</span>Dashboard</button>
+            <button data-act="addTx"><span class="ic">➕</span>Add Transaction</button>
+            <button data-go="reports"><span class="ic">📑</span>Reports</button>
+            <button data-act="budget"><span class="ic">💼</span>Budgets</button>
+            <button data-act="goal"><span class="ic">🎯</span>Goals</button>
+            <button data-go="insights"><span class="ic">📶</span>Insights</button>
+            <button data-act="settings"><span class="ic">⚙️</span>Settings</button>
+        </div>
+        <div class="track">
+            <div class="t">🏆</div>
+            <b>Stay on Track!</b>
+            Grow your business with smart financial planning.
+            <br><button data-act="addTx">Add Transaction</button>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main" id="top">
+
+        <section class="hero">
+            <div class="hero-left">
+                <div class="money">💰</div>
+                <div>
+                    <h1>Manage Your Business<br>Finances with <span>Smart AI</span></h1>
+                    <p>Track expenses, record income, and get smart insights to grow your startup.</p>
+                </div>
+            </div>
+            <div class="quote">“Plan well,<br>Grow bigger!”</div>
+        </section>
+
+        <!-- Stat cards -->
+        <section class="stats">
+            <div class="stat s1"><div class="ico">👛</div><div><small>Total Balance</small><div class="val" id="vBalance">₹0</div><div class="chg" id="cBalance"></div></div></div>
+            <div class="stat s2"><div class="ico">⬆️</div><div><small>Total Income</small><div class="val" id="vIncome">₹0</div><div class="chg" id="cIncome"></div></div></div>
+            <div class="stat s3"><div class="ico">⬇️</div><div><small>Total Expenses</small><div class="val" id="vExpense">₹0</div><div class="chg" id="cExpense"></div></div></div>
+            <div class="stat s4"><div class="ico">🎯</div><div><small>Savings (this month)</small><div class="val" id="vSavings">₹0</div><div class="chg" id="cSavings"></div></div></div>
+        </section>
+
+        <!-- Charts row -->
+        <section class="row2" id="reports">
+            <div class="panel">
+                <div class="ph">
+                    <h3>📈 Overview Reports</h3>
+                    <div class="tabs" id="rangeTabs">
+                        <button class="active" data-r="weekly">Weekly</button>
+                        <button data-r="monthly">Monthly</button>
+                        <button data-r="yearly">Yearly</button>
+                    </div>
+                </div>
+                <div class="chart-wrap"><canvas id="lineChart"></canvas></div>
+            </div>
+
+            <div class="panel">
+                <h3 style="margin-bottom:10px;">Expense Breakdown</h3>
+                <div class="donut-wrap">
+                    <canvas id="donutChart"></canvas>
+                    <div class="donut-center"><b id="donutTotal">₹0</b>Total</div>
+                </div>
+                <div class="legend" id="legend"></div>
+            </div>
+
+            <div class="panel">
+                <h3 style="margin-bottom:12px;">⚡ Quick Actions</h3>
+                <div class="qa">
+                    <button class="q1" data-act="addIncome">＋ Add Income</button>
+                    <button class="q2" data-act="addExpense">＋ Add Expense</button>
+                    <button class="q3" data-act="budget">📅 Set Budget</button>
+                    <button class="q4" data-act="goal">🎯 Set Goal</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom row -->
+        <section class="row3">
+            <div class="panel">
+                <div class="ph"><h3>Recent Transactions</h3><button class="link" data-act="viewAll">View All →</button></div>
+                <div id="recent"></div>
+            </div>
+
+            <div class="panel ins" id="insights">
+                <h3 style="margin-bottom:12px;">💡 Financial Insights</h3>
+                <ul id="insightList"></ul>
+                <button class="btn-p" id="detailBtn">Get Detailed Insights →</button>
+            </div>
+
+            <div class="panel goal" id="goalCard"></div>
+        </section>
+    </main>
+</div>
+
+<!-- ================= FOOTER (same on every page) ================= -->
+<footer class="sa-footer">
+    <div class="sa-footer-grid">
+        <div>
+            <div class="f-brand">🚀 Startora AI</div>
+            <p class="f-tag">Learn • Plan • Grow</p>
+            <p class="f-desc">An AI-powered platform that helps new entrepreneurs learn, plan and manage their startup, all in one place.</p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <ul>
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="Learn.html">Learn with AI</a></li>
+                <li><a href="Books.html">Books</a></li>
+                <li><a href="Finance.html">Finance</a></li>
+                <li><a href="Schemes.html">Schemes</a></li>
+                <li><a href="Aboutus.html">About Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>What you get</h3>
+            <ul>
+                <li>🤖 AI tutor with quizzes</li>
+                <li>📚 Business books search</li>
+                <li>📊 Income and expense tracker</li>
+                <li>🏛️ Government schemes guide</li>
+            </ul>
+        </div>
+        <div class="f-connect">
+            <h3>Connect</h3>
+            <p>Designed and built by <b>Madhuri Gulbhile</b></p>
+            <div class="sa-social">
+                <a href="https://github.com/madhurigulbhile" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/madhurigulbhile" target="_blank">LinkedIn</a>
+            </div>
+        </div>
     </div>
-
-</div>
-
-
-<script src="Finance.js"></script>
-
-</div>
-
-</section>
-</section>
-
-
-<section class="overview">
-
-
-
-
-</section>
-</section>
-
-<div class="section-divider"></div>
-
-<section class="overview">
-
-<footer class="footer">
-
-<div class="footer-container">
-
-<!-- Logo -->
-<div class="footer-section">
-<h2 class="footer-logo">SmartStartAI</h2>
-</div>
-
-<!-- Helpful Links -->
-<div class="footer-section">
-<h3>Helpful Links</h3>
-<ul>
-<li><a href="Home.html">Home</a></li>
-<li><a href="Finance.html">Dashboard</a></li>
-<li><a href="reports.html">Reports</a></li>
-<li><a href="Aboutus.html">About Us</a></li>
-</ul>
-</div>
-
-<!-- Useful Tools -->
-<div class="footer-section">
-<h3>Useful Tools</h3>
-<ul>
-<li><a href="books.html">Books</a></li>
-<li><a href="schemes.html">Schemes</a></li>
-<li><a href="Finance.html">Finance Tracker</a></li>
-</ul>
-</div>
-
-<!-- Contact Us -->
-<div class="footer-section">
-<h3>Contact Us</h3>
-<p>Email: support@smartstartai.com</p>
-<p>Phone: +91 9876543210</p>
-
-</div>
-
-</div>
-
-<div class="footer-bottom">
-<p>© 2026 SmartStartAI | All Rights Reserved</p>
-</div>
-
+    <div class="sa-footer-bottom">© 2026 Startora AI &nbsp;•&nbsp; Made with 💜 in India</div>
 </footer>
-  <div id="chat-toggle" onclick="toggleChatbot()">💬</div>
-    <div id="chatbot" class="chatbot-hidden">
-        <div class="chat-header"> <span>🤖 StartSmart AI</span>
-            <div> <button class="clear-btn" onclick="clearChats()">Clear</button> <button class="close-btn"
-                    onclick="toggleChatbot()">✖</button> </div>
-        </div>
-        <div id="chat-box">
-            <div class="bot-message">Hello! Ask me about startup ideas, finance, or business planning.</div>
-        </div>
-        <div class="chat-input-area"> <input type="text" id="userInput" placeholder="Ask your question..." /> <button
-                onclick="sendMessage()">Send</button> </div>
-    </div>
-<script src="Finance.js"></script>
 
+<!-- Modal -->
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+
+<div id="site-header"></div>
+<div id="site-footer"></div>
+
+<script src="js/userdata.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+<script>
+/* =====================================================
+   DATA  (saved on the server for the logged-in user)
+   ===================================================== */
+let db = {tx:[], budget:0, goal:null};
+let canSave = false;   // becomes true only after this user's data loaded successfully
+function save(){ if(canSave) UserData.set("finance", db); }
+
+const CATS = {
+    income:  ["Client Payment","Freelance Project","Sales","Investment","Others"],
+    expense: ["Marketing","Operations","Software & Tools","Salary","Others"]
+};
+const COLORS = ["#7c3aed","#3b82f6","#f59e0b","#22c55e","#ec4899","#06b6d4"];
+const ICONS  = {"Client Payment":"💼","Freelance Project":"💻","Sales":"🛒","Investment":"📈",
+                "Marketing":"📣","Operations":"⚙️","Software & Tools":"🧰","Salary":"👥","Others":"📦"};
+
+/* ---------- helpers ---------- */
+const money = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const sod = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const sum = arr => arr.reduce((a,t)=>a+t.amount,0);
+const byType = (list,type) => list.filter(t=>t.type===type);
+function fmtDate(s){ return pd(s).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}); }
+function pct(cur,prev){ if(!prev) return null; return Math.round((cur-prev)/prev*100); }
+function setChg(id, p, goodWhenUp){
+    const el = document.getElementById(id);
+    if(p===null){ el.textContent=""; el.className="chg"; return; }
+    const up = p>=0;
+    el.textContent = (up?"↑ +":"↓ ")+p+"%";
+    el.className = "chg " + ((up===goodWhenUp)?"up":"down");
+}
+function inRange(t,a,b){ const d=pd(t.date); return d>=a && d<b; }
+
+/* =====================================================
+   DASHBOARD
+   ===================================================== */
+let range = "weekly";
+let lineChart, donutChart;
+
+function renderAll(){
+    renderStats();
+    renderCharts();
+    renderRecent();
+    renderInsights();
+    renderGoal();
+}
+
+function renderStats(){
+    const inc = sum(byType(db.tx,"income")), exp = sum(byType(db.tx,"expense"));
+    document.getElementById("vBalance").textContent = money(inc-exp);
+    document.getElementById("vIncome").textContent  = money(inc);
+    document.getElementById("vExpense").textContent = money(exp);
+
+    const now = new Date();
+    const m0 = new Date(now.getFullYear(), now.getMonth(), 1);
+    const m1 = new Date(now.getFullYear(), now.getMonth()+1, 1);
+    const p0 = new Date(now.getFullYear(), now.getMonth()-1, 1);
+    const cur = db.tx.filter(t=>inRange(t,m0,m1)), prev = db.tx.filter(t=>inRange(t,p0,m0));
+    const ci = sum(byType(cur,"income")), ce = sum(byType(cur,"expense"));
+    const pi = sum(byType(prev,"income")), pe = sum(byType(prev,"expense"));
+    const sav = Math.max(ci-ce,0), psav = Math.max(pi-pe,0);
+    document.getElementById("vSavings").textContent = money(sav);
+
+    setChg("cIncome",  pct(ci,pi), true);
+    setChg("cExpense", pct(ce,pe), false);
+    setChg("cSavings", pct(sav,psav), true);
+    setChg("cBalance", pct(ci-ce, pi-pe), true);
+}
+
+/* build time buckets for the selected range */
+function buckets(){
+    const today = sod(new Date()), out = [];
+    if(range==="weekly"){
+        for(let i=6;i>=0;i--){
+            const a = new Date(today); a.setDate(a.getDate()-i);
+            const b = new Date(a); b.setDate(b.getDate()+1);
+            out.push({label:a.toLocaleDateString("en-US",{weekday:"short"}), a, b});
+        }
+    }else if(range==="monthly"){
+        for(let i=3;i>=0;i--){
+            const b = new Date(today); b.setDate(b.getDate()+1-i*7);
+            const a = new Date(b); a.setDate(a.getDate()-7);
+            out.push({label:"Week "+(4-i), a, b});
+        }
+    }else{
+        for(let i=11;i>=0;i--){
+            const a = new Date(today.getFullYear(), today.getMonth()-i, 1);
+            const b = new Date(today.getFullYear(), today.getMonth()-i+1, 1);
+            out.push({label:a.toLocaleDateString("en-US",{month:"short"}), a, b});
+        }
+    }
+    return out;
+}
+
+function renderCharts(){
+    const bs = buckets();
+    const inc = bs.map(k=>sum(byType(db.tx.filter(t=>inRange(t,k.a,k.b)),"income")));
+    const exp = bs.map(k=>sum(byType(db.tx.filter(t=>inRange(t,k.a,k.b)),"expense")));
+
+    if(lineChart) lineChart.destroy();
+    lineChart = new Chart(document.getElementById("lineChart"),{
+        type:"line",
+        data:{labels:bs.map(k=>k.label),datasets:[
+            {label:"Income",data:inc,borderColor:"#10b981",backgroundColor:"rgba(16,185,129,0.12)",fill:true,tension:.4,pointBackgroundColor:"#fff",pointBorderColor:"#10b981",pointRadius:4},
+            {label:"Expenses",data:exp,borderColor:"#7c3aed",backgroundColor:"rgba(124,58,237,0.10)",fill:true,tension:.4,pointBackgroundColor:"#fff",pointBorderColor:"#7c3aed",pointRadius:4}
+        ]},
+        options:{
+            responsive:true,maintainAspectRatio:false,
+            plugins:{legend:{position:"top",align:"end",labels:{usePointStyle:true,boxWidth:8}}},
+            scales:{y:{beginAtZero:true,grid:{color:"#f1eefe"},ticks:{callback:v=>v>=1000?(v/1000)+"k":v}},x:{grid:{display:false}}}
+        }
+    });
+
+    /* donut uses the same date range as the line chart */
+    const a = bs[0].a, b = bs[bs.length-1].b;
+    const ex = byType(db.tx.filter(t=>inRange(t,a,b)),"expense");
+    const totals = {};
+    ex.forEach(t=>{ totals[t.category]=(totals[t.category]||0)+t.amount; });
+    const labels = Object.keys(totals), vals = labels.map(l=>totals[l]), total = sum(ex);
+
+    if(donutChart) donutChart.destroy();
+    donutChart = new Chart(document.getElementById("donutChart"),{
+        type:"doughnut",
+        data:{labels:labels.length?labels:["No data"],datasets:[{data:vals.length?vals:[1],backgroundColor:vals.length?COLORS:["#e5e7eb"],borderWidth:2}]},
+        options:{responsive:true,maintainAspectRatio:false,cutout:"65%",plugins:{legend:{display:false},tooltip:{enabled:vals.length>0}}}
+    });
+    document.getElementById("donutTotal").textContent = money(total);
+    document.getElementById("legend").innerHTML = labels.length
+        ? labels.map((l,i)=>`<div><i style="background:${COLORS[i%COLORS.length]}"></i>${esc(l)}<span class="pct">${Math.round(vals[i]/total*100)}%</span></div>`).join("")
+        : '<div class="empty">No expenses in this period</div>';
+}
+
+function txRow(t, withDelete){
+    return `<div class="tx">
+        <div class="ti">${ICONS[t.category]||"📦"}</div>
+        <div class="nm">${esc(t.title)}</div>
+        <div class="am">${money(t.amount)}</div>
+        <div class="dt">${fmtDate(t.date)}</div>
+        <span class="pill ${t.type}">${t.type==="income"?"Income":"Expense"}</span>
+        ${withDelete?`<button class="del" title="Delete" onclick="delTx('${t.id}')">🗑</button>`:""}
+    </div>`;
+}
+function sortedTx(){ return [...db.tx].sort((a,b)=> b.date.localeCompare(a.date) || b.id.localeCompare(a.id)); }
+
+function renderRecent(){
+    const list = sortedTx().slice(0,4);
+    document.getElementById("recent").innerHTML = list.length
+        ? list.map(t=>txRow(t,false)).join("")
+        : '<div class="empty">No transactions yet.<br>Click “Add Income” or “Add Expense”.</div>';
+}
+
+function renderInsights(){
+    const items = [];
+    const today = sod(new Date());
+    const w0 = new Date(today); w0.setDate(w0.getDate()-6);
+    const wEnd = new Date(today); wEnd.setDate(wEnd.getDate()+1);
+    const pw0 = new Date(w0); pw0.setDate(pw0.getDate()-7);
+    const thisW = sum(byType(db.tx.filter(t=>inRange(t,w0,wEnd)),"expense"));
+    const lastW = sum(byType(db.tx.filter(t=>inRange(t,pw0,w0)),"expense"));
+    const p = pct(thisW,lastW);
+    if(p!==null) items.push(`Your expenses are ${Math.abs(p)}% ${p>=0?"higher":"lower"} than last week.`);
+
+    const m0 = new Date(today.getFullYear(), today.getMonth(), 1), m1 = new Date(today.getFullYear(), today.getMonth()+1, 1);
+    const cur = db.tx.filter(t=>inRange(t,m0,m1));
+    const saved = sum(byType(cur,"income")) - sum(byType(cur,"expense"));
+    if(cur.length) items.push(saved>0 ? `You saved ${money(saved)} this month. Great job!` : `Your spending is higher than your income this month.`);
+
+    const ex = byType(cur,"expense"), cats = {};
+    ex.forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);
+    const top = Object.keys(cats).sort((a,b)=>cats[b]-cats[a])[0];
+    if(top) items.push(`Consider reducing ${esc(top)} costs, your biggest expense this month.`);
+
+    if(db.budget>0){
+        const used = Math.round(sum(ex)/db.budget*100);
+        items.push(`You have used ${used}% of your ${money(db.budget)} monthly budget.`);
+    }
+    if(!items.length) items.push("Add a few transactions to see smart insights here.");
+    document.getElementById("insightList").innerHTML = items.map(i=>`<li><span>✅</span><span>${i}</span></li>`).join("");
+}
+
+function renderGoal(){
+    const el = document.getElementById("goalCard");
+    if(db.goal){
+        const bal = Math.max(sum(byType(db.tx,"income"))-sum(byType(db.tx,"expense")),0);
+        const pr = Math.min(Math.round(bal/db.goal.target*100),100);
+        el.innerHTML = `<div><h3>🏆 ${esc(db.goal.name)}</h3>
+            <p>${money(bal)} saved of ${money(db.goal.target)}</p>
+            <div class="bar"><i style="width:${pr}%"></i></div><p style="margin:4px 0 0">${pr}% complete</p></div>
+            <button class="btn-w" data-act="goal">Edit Goal →</button>`;
+    }else{
+        el.innerHTML = `<div><h3>🏆 Set Your Business Goals</h3>
+            <p>Plan your financial goals like “Save ₹50k in 6 months”.</p></div>
+            <button class="btn-w" data-act="goal">Set Goal →</button>`;
+    }
+}
+
+/* =====================================================
+   MODALS
+   ===================================================== */
+const overlay = document.getElementById("overlay"), modal = document.getElementById("modal");
+function openModal(html){ modal.innerHTML = html; overlay.classList.add("show"); }
+function closeModal(){ overlay.classList.remove("show"); }
+overlay.addEventListener("click", e=>{ if(e.target===overlay) closeModal(); });
+
+function txForm(type){
+    type = type || "income";
+    openModal(`<h3>Add Transaction</h3>
+      <label>Type</label>
+      <select id="fType"><option value="income">Income</option><option value="expense">Expense</option></select>
+      <label>Title</label><input id="fTitle" placeholder="e.g. Client payment">
+      <label>Amount (₹)</label><input id="fAmt" type="number" min="1" placeholder="0">
+      <label>Category</label><select id="fCat"></select>
+      <label>Date</label><input id="fDate" type="date" value="${iso(new Date())}">
+      <div class="acts"><button class="btn-g" onclick="closeModal()">Cancel</button><button class="btn-p" onclick="saveTx()">Save</button></div>`);
+    const t = document.getElementById("fType");
+    t.value = type;
+    const fill = () => { document.getElementById("fCat").innerHTML = CATS[t.value].map(c=>`<option>${c}</option>`).join(""); };
+    t.addEventListener("change", fill); fill();
+}
+function saveTx(){
+    const type = document.getElementById("fType").value;
+    const title = document.getElementById("fTitle").value.trim();
+    const amount = parseFloat(document.getElementById("fAmt").value);
+    const category = document.getElementById("fCat").value;
+    const date = document.getElementById("fDate").value;
+    if(!title || !(amount>0) || !date){ alert("Please fill title, a valid amount and date."); return; }
+    db.tx.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5), type, title, amount, category, date});
+    save(); closeModal(); renderAll();
+}
+function delTx(id){
+    if(!confirm("Delete this transaction?")) return;
+    db.tx = db.tx.filter(t=>t.id!==id);
+    save(); renderAll(); viewAll();
+}
+function viewAll(){
+    const list = sortedTx();
+    openModal(`<h3>All Transactions</h3>
+        ${list.length?list.map(t=>txRow(t,true)).join(""):'<div class="empty">No transactions yet.</div>'}
+        <div class="acts"><button class="btn-g" onclick="closeModal()">Close</button></div>`);
+}
+function budgetForm(){
+    openModal(`<h3>Set Monthly Budget</h3>
+        <label>Budget amount (₹)</label>
+        <input id="fBudget" type="number" min="0" value="${db.budget||""}" placeholder="e.g. 30000">
+        <div class="acts"><button class="btn-g" onclick="closeModal()">Cancel</button>
+        <button class="btn-p" onclick="saveBudget()">Save</button></div>`);
+}
+function saveBudget(){
+    db.budget = Math.max(parseFloat(document.getElementById("fBudget").value)||0,0);
+    save(); closeModal(); renderAll();
+}
+function goalForm(){
+    const g = db.goal || {name:"",target:""};
+    openModal(`<h3>Set Business Goal</h3>
+        <label>Goal name</label><input id="gName" value="${esc(g.name)}" placeholder="e.g. Save for office setup">
+        <label>Target amount (₹)</label><input id="gTarget" type="number" min="1" value="${g.target}" placeholder="50000">
+        <div class="acts"><button class="btn-g" onclick="closeModal()">Cancel</button>
+        <button class="btn-p" onclick="saveGoal()">Save</button></div>`);
+}
+function saveGoal(){
+    const name = document.getElementById("gName").value.trim();
+    const target = parseFloat(document.getElementById("gTarget").value);
+    if(!name || !(target>0)){ alert("Enter a goal name and a valid target."); return; }
+    db.goal = {name,target}; save(); closeModal(); renderAll();
+}
+function settings(){
+    openModal(`<h3>Settings</h3>
+        <p style="font-size:13px;color:#6b7280;margin-top:0">Your data is saved to your account, so only you can see it.</p>
+        <div class="acts" style="flex-direction:column">
+            <button class="btn-g" onclick="loadSample()">Load sample data</button>
+            <button class="btn-g" style="color:#be123c" onclick="resetAll()">Delete all data</button>
+            <button class="btn-p" onclick="closeModal()">Close</button>
+        </div>`);
+}
+function loadSample(){
+    const d = n => { const x=new Date(); x.setDate(x.getDate()-n); return iso(x); };
+    const S = [
+        ["income","Client Payment",15000,"Client Payment",0],["expense","Marketing Tools",2500,"Marketing",1],
+        ["income","Freelance Project",8000,"Freelance Project",2],["expense","Software subscriptions",3000,"Software & Tools",3],
+        ["expense","Office rent",6000,"Operations",4],["income","Product sales",12000,"Sales",5],
+        ["expense","Ad campaign",4500,"Marketing",6],["income","Client Payment",10000,"Client Payment",9],
+        ["expense","Operations cost",4250,"Operations",12],["expense","Others",1500,"Others",15],
+        ["income","Consulting",9000,"Investment",22],["expense","Team salary",7000,"Salary",25]
+    ];
+    db.tx = S.map((s,i)=>({id:"s"+i,type:s[0],title:s[1],amount:s[2],category:s[3],date:d(s[4])}));
+    save(); closeModal(); renderAll();
+}
+function resetAll(){
+    if(!confirm("Delete ALL finance data? This cannot be undone.")) return;
+    db = {tx:[],budget:0,goal:null}; save(); closeModal(); renderAll();
+}
+
+/* =====================================================
+   EVENTS
+   ===================================================== */
+document.addEventListener("click", e=>{
+    const act = e.target.closest("[data-act]");
+    if(act){
+        const a = act.dataset.act;
+        if(a==="addTx") txForm("income");
+        else if(a==="addIncome") txForm("income");
+        else if(a==="addExpense") txForm("expense");
+        else if(a==="budget") budgetForm();
+        else if(a==="goal") goalForm();
+        else if(a==="viewAll") viewAll();
+        else if(a==="settings") settings();
+        return;
+    }
+    const go = e.target.closest("[data-go]");
+    if(go){
+        document.querySelectorAll(".side-menu button").forEach(b=>b.classList.remove("active"));
+        go.classList.add("active");
+        const id = go.dataset.go;
+        (id==="top" ? document.body : document.getElementById(id)).scrollIntoView({behavior:"smooth", block: id==="top"?"start":"center"});
+    }
+});
+document.querySelectorAll("#rangeTabs button").forEach(b=>{
+    b.addEventListener("click", ()=>{
+        document.querySelectorAll("#rangeTabs button").forEach(x=>x.classList.remove("active"));
+        b.classList.add("active"); range = b.dataset.r; renderCharts();
+    });
+});
+
+/* "Get Detailed Insights" now opens the chatbot AND sends the question
+   together with a short summary of the user's real numbers. */
+document.getElementById("detailBtn").addEventListener("click", ()=>{
+    const inc = sum(byType(db.tx,"income")), exp = sum(byType(db.tx,"expense"));
+    const cats = {};
+    byType(db.tx,"expense").forEach(t=>{ cats[t.category]=(cats[t.category]||0)+t.amount; });
+    const catText = Object.keys(cats).map(k=>k+" "+money(cats[k])).join(", ") || "none";
+    const msg = db.tx.length
+        ? `My startup finance summary: total income ${money(inc)}, total expenses ${money(exp)}, balance ${money(inc-exp)}, monthly budget ${db.budget?money(db.budget):"not set"}. Expenses by category: ${catText}. Give me detailed insights to improve my startup finances.`
+        : "I have not added any transactions yet. Give me detailed tips to manage my startup finances.";
+    const box = document.getElementById("chatbot");
+    if(box && box.classList.contains("hidden")){
+        const t = document.getElementById("chat-toggle"); if(t) t.click();
+    }
+    const inp = document.getElementById("cb-input");
+    if(inp){
+        inp.value = msg;
+        const form = inp.closest("form");
+        if(form){ form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit",{cancelable:true})); }
+    }
+});
+
+/* load THIS user's finance data from the server, then draw the dashboard */
+UserData.get("finance").then(r => {
+    if(!r.loggedIn){ window.location.href = "login.html"; return; }
+    if(r.error){
+        alert("Could not load your data. Is the backend running? Changes will not be saved until it loads.");
+    }else{
+        canSave = true;
+        if(r.value && Array.isArray(r.value.tx)) db = r.value;
+    }
+    renderAll();
+});
+
+
+
+</script>
+
+<!-- Same chatbot as the Home page -->
+<script src="js/layout.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/brand.js"></script>
 </body>
 </html>

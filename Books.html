@@ -3,335 +3,484 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Books Hub</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
+<title>Books | Startora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
 <style>
-body { margin:0; font-family:'Poppins', sans-serif; background:#f4f6f9; }
-
-/* NAVBAR */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 60px;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(10px);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+:root{
+    --accent:#6d28d9;
+    --grad:linear-gradient(135deg,#7c3aed,#5b21b6);
+    --bg:#f5f3ff;
+    --line:#e9e5ff;
+    --text:#1e1b4b;
+    --muted:#4b5563;
+    --dim:#6b7280;
+    --shadow:0 6px 18px rgba(91,33,182,0.10);
 }
-nav { background:#111827; color:white; padding:15px 40px; display:flex; justify-content:space-between; align-items:center; }
-nav h2{margin:0;}
-nav ul{display:flex; list-style:none; gap:20px;}
-nav ul li{cursor:pointer;}
+*{box-sizing:border-box;}
+html,body{margin:0;overflow-x:hidden;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;}
 
-nav a {
-    margin: 0 15px;
-    color: #cbd5f5;
-    text-decoration: none;
-    transition: 0.3s;
+.page{max-width:1400px;margin:0 auto;padding:24px 30px 10px;}
+
+/* ---------- BANNER ---------- */
+.books-banner{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    padding:26px 40px;border-radius:24px;overflow:hidden;
+    background:linear-gradient(90deg,#efe7ff,#e0d3ff 60%,#d6c6ff);
 }
-nav a:hover { 
-  color: white; 
+.bb-left{display:flex;align-items:center;gap:22px;min-width:0;}
+.bb-icon{font-size:70px;}
+.bb-left h1{font-size:40px;line-height:1.1;margin:0;color:#14123b;}
+.bb-left h1 span{color:var(--accent);}
+.bb-left h2{font-size:18px;font-weight:600;margin:8px 0 4px;color:var(--text);}
+.bb-left p{color:var(--muted);font-size:14px;margin:0;}
+.bb-right{display:flex;align-items:center;gap:24px;}
+.bb-quote{font-family:'Dancing Script',cursive;font-size:34px;line-height:1.15;color:var(--accent);text-align:center;}
+.bb-stack{width:200px;max-width:100%;filter:drop-shadow(0 8px 14px rgba(109,40,217,0.25));}
+
+/* ---------- LAYOUT (fix: minmax(0,1fr) stops the carousel stretching the page) ---------- */
+.books-layout{
+    display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;margin-top:24px;align-items:start;
+}
+.books-layout > *{min-width:0;}
+
+/* sidebar */
+.side-col{position:sticky;top:96px;}
+.cat-box{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;}
+.cat-title{background:var(--grad);color:#fff;font-weight:600;font-size:17px;padding:14px 18px;}
+#catList,#catExtra{list-style:none;padding:10px;margin:0;}
+.cat-item{
+    display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;margin-bottom:4px;border:none;
+    border-radius:10px;background:transparent;color:var(--text);font-size:14.5px;font-weight:500;
+    text-align:left;cursor:pointer;transition:.2s;
+}
+.cat-item:hover{background:#f3efff;}
+.cat-item.active{background:var(--grad);color:#fff;}
+.cat-item .ci{font-size:18px;width:24px;text-align:center;}
+.cat-item .arrow{margin-left:auto;opacity:.8;}
+#catExtra{display:none;padding-top:0;}
+#catExtra.open{display:block;}
+
+.free-card{
+    margin-top:18px;padding:20px;border-radius:18px;
+    background:linear-gradient(135deg,#f3efff,#e6dcff);border:1px solid #d9ccff;
+}
+.free-card h3{font-size:17px;margin:0 0 6px;color:#14123b;}
+.free-card p{font-size:13.5px;color:var(--muted);line-height:1.5;margin:0 0 14px;}
+.free-card button{border:none;cursor:pointer;background:var(--grad);color:#fff;padding:9px 20px;border-radius:10px;font-weight:600;font-size:13.5px;}
+
+/* search */
+.bsearch{
+    display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:40px;
+    box-shadow:var(--shadow);overflow:hidden;margin-bottom:26px;
+}
+.bsearch .si{padding:0 8px 0 20px;font-size:18px;}
+.bsearch input{flex:1;min-width:0;border:none;outline:none;padding:16px 8px;font-size:15px;color:#111827;background:transparent;font-family:inherit;}
+.bsearch button{border:none;cursor:pointer;background:var(--grad);color:#fff;padding:16px 34px;font-weight:600;font-size:15px;}
+
+/* headings */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px;gap:10px;}
+.sec-head h2,.sec-h2{font-size:22px;color:#14123b;margin:0;}
+.sec-h2{margin:34px 0 14px;}
+.view-all{border:none;background:none;color:var(--accent);font-weight:600;cursor:pointer;font-size:14px;white-space:nowrap;}
+
+/* carousel + grid */
+.carousel-wrap{position:relative;}
+.carousel{
+    display:flex;gap:18px;overflow-x:auto;padding:6px 4px 14px;scroll-snap-type:x proximity;scrollbar-width:thin;
+}
+.carousel.grid-mode{flex-wrap:wrap;overflow:visible;}
+.car-btn{
+    position:absolute;top:40%;z-index:3;width:38px;height:38px;border-radius:50%;border:none;
+    background:var(--grad);color:#fff;font-size:22px;line-height:1;cursor:pointer;
+    box-shadow:0 6px 16px rgba(109,40,217,0.35);
+}
+.car-btn.prev{left:-12px;} .car-btn.next{right:-12px;}
+.carousel.grid-mode ~ .car-btn{display:none;}
+
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;}
+.bk-card{
+    display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;background:#fff;
+    border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);text-align:center;scroll-snap-align:start;
+}
+.carousel .bk-card{flex:0 0 195px;}
+.bk-card img{width:100%;height:200px;object-fit:contain;border-radius:8px;background:#f6f2ff;}
+.bk-card h4{font-size:14px;line-height:1.35;height:38px;overflow:hidden;color:#14123b;margin:4px 0 0;}
+.bk-card .authors{font-size:12.5px;color:var(--dim);height:18px;overflow:hidden;margin:0;}
+.bk-badge{font-size:11.5px;font-weight:600;padding:3px 12px;border-radius:20px;background:#dcfce7;color:#166534;}
+.bk-badge.paid{background:#ffedd5;color:#9a3412;}
+.bk-actions{display:flex;gap:8px;margin-top:auto;padding-top:6px;}
+.bk-actions a{font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:10px;}
+.bk-actions .read{background:#f1ebff;color:var(--accent);}
+.bk-actions .read:hover{background:var(--grad);color:#fff;}
+.bk-actions .more{border:1px solid var(--line);color:#374151;}
+.bk-actions .more:hover{background:#f3efff;}
+.empty{color:var(--dim);padding:20px 4px;}
+#resultsSection{margin-bottom:30px;}
+
+/* collections */
+.collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;}
+.col-card{position:relative;padding:18px;border-radius:16px;border:1px solid var(--line);text-align:left;cursor:pointer;transition:.2s;min-height:130px;}
+.col-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.col-card .cc-icon{font-size:30px;margin-bottom:8px;}
+.col-card b{display:block;font-size:16px;color:#14123b;margin-bottom:4px;}
+.col-card span{font-size:13px;color:var(--muted);line-height:1.4;display:block;}
+.col-card .go{margin-top:10px;font-size:13px;font-weight:600;color:var(--accent);}
+.col-1{background:#efe9ff;} .col-2{background:#e6f7ee;} .col-3{background:#fff0e6;} .col-4{background:#e8edff;}
+
+/* CTA strip */
+.cta-strip{
+    display:flex;align-items:center;gap:18px;margin-top:30px;padding:20px 28px;border-radius:18px;
+    background:var(--grad);color:#fff;flex-wrap:wrap;
+}
+.cta-strip .trophy{font-size:38px;}
+.cta-strip .txt{flex:1;min-width:220px;}
+.cta-strip b{display:block;font-size:19px;margin-bottom:2px;}
+.cta-strip span{font-size:13.5px;color:#efe9ff;}
+.cta-strip button{border:none;cursor:pointer;background:#fff;color:var(--accent);padding:11px 24px;border-radius:12px;font-weight:700;font-size:14px;}
+
+/* responsive */
+@media(max-width:1000px){
+    .page{padding:18px;}
+    .books-layout{grid-template-columns:minmax(0,1fr);}
+    .side-col{position:static;}
+    .bb-quote{display:none;}
+    .bb-left h1{font-size:32px;}
+    .books-banner{padding:22px;}
+    .car-btn.prev{left:0;} .car-btn.next{right:0;}
+}
+@media(max-width:600px){
+    .bb-icon{display:none;}
+    .bb-stack{display:none;}
+    .bsearch button{padding:16px 20px;}
+}
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-  }
-
-body {
-    background: linear-gradient(135deg, #0f172a, #1e293b);
-    color: white;
-}
-
-.section{ padding:20px 40px; }
-.section h2{ margin-bottom:20px; }
-
-.books{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-
-.book{
-    background:white;
-    color:black;
-    padding:15px;
-    border-radius:12px;
-    text-align:center;
-    box-shadow:0 4px 10px rgba(0,0,0,0.1);
-    transition:0.3s;
-}
-.book:hover{ transform:translateY(-5px); }
-
-.book img{
-    width:100%;
-    height:200px;
-    object-fit:cover;
-}
-
-.book h4{
-    font-size:14px;
-    height:40px;
-    overflow:hidden;
-}
-
-.book p{
-    font-size:12px;
-    color:gray;
-}
-
-.book button{
-    margin:5px;
-    padding:6px 10px;
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
-}
-
-.read-btn{ background:#16a34a; color:white; }
-.info-btn{ background:#0f172a; color:white; }
-
-.search-box{
-    text-align:center;
-    margin:30px;
-}
-.search-box input{
-    width:300px;
-    padding:10px;
-    border-radius:5px;
-    border:1px solid #ccc;
-}
-.search-box button{
-    padding:10px 15px;
-    border:none;
-    border-radius:5px;
-    background:#2563eb;
-    color:white;
-    cursor:pointer;
-}
-
-/* FOOTER */
-footer{ background:#111827; color:white; text-align:center; padding:20px; margin-top:40px; }
-
-.footer {
-    background: #030914;
-    padding: 40px 60px;
-}
-.footer-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 30px;
-}
-        .footer h3 {
-            margin-bottom: 10px;
-        }
-
-        .footer ul {
-            list-style: none;
-        }
-
-        .footer a {
-            color: #cbd5f5;
-            text-decoration: none;
-            display: block;
-            margin: 5px 0;
-        }
-
-        .footer a:hover {
-            color: white;
-        }
-
-.footer-bottom {
-    text-align: center;
-    margin-top: 20px;
-    color: #94a3b8;
-}
-
-@media(max-width:900px){
-    .books{grid-template-columns:repeat(2,1fr);}
-}
-@media(max-width:500px){
-    .books{grid-template-columns:1fr;}
+.logo-img {
+  height: 56px;   /* adjust to fit your navbar */
+  width: auto;
+  display: block;
 }
 </style>
 </head>
-
 <body>
 
-<header>
-<h2>StartSmart AI</h2>
-<nav>
-        <a href="Home.html">Home</a>
-        <a href="Books.html">Books</a>
-        <a href="Finance.html">Finance</a>
-        <a href="Schemes.html">Schemes</a>
-        <a href="AboutUs.html">About Us</a>
-</nav>
+<!-- NAVBAR (same on every page) -->
+<header class="sa-navbar">
+    <a href="Home.html" class="logo">
+  <img src="image/logo.png" alt="Startora AI" class="logo-img">
+</a>
+    <div class="sa-right">
+        <nav class="sa-links" id="saLinks">
+            <a href="Home.html">Home</a>
+            <a href="learn.html">Learn with AI</a>
+            <a href="books.html" class="active">Books</a>
+            <a href="finance.html">Finance</a>
+            <a href="schemes.html">Schemes</a>
+            <a href="aboutus.html">About Us</a>
+        </nav>
+        <div class="sa-avatar" title="Profile">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7z"/></svg>
+        </div>
+        <button class="sa-toggle" onclick="document.getElementById('saLinks').classList.toggle('open')">☰</button>
+    </div>
 </header>
 
-<div class="section">
-<h2>Books Library</h2>
-</div>
+<main class="page">
 
-<div class="search-box">
-<input type="text" id="searchInput" placeholder="Search books...">
-<button id="searchBtn">Search</button>
-</div>
-
-<div class="section">
-<h2>Trending Books</h2>
-<div id="trending" class="books"></div>
-</div>
-
-<div class="section">
-<h2 style="width: auto;">Top Rated Books</h2>
-<div id="popular" class="books"></div>
-</div>
-
-  <footer class="footer">
-
-        <div class="footer-container">
-
+    <!-- Banner -->
+    <section class="books-banner">
+        <div class="bb-left">
+            <div class="bb-icon">📖</div>
             <div>
-                <h2>SmartStartAI</h2>
+                <h1>Books &amp; <span>Resources</span></h1>
+                <h2>Search business books and see which one you can read for free.</h2>
+                <p>Learn from the best, grow your skills, and get inspired!</p>
             </div>
-
-            <div>
-                <h3>Helpful Links</h3>
-                <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="dashboard.html">Dashboard</a></li>
-                    <li><a href="report.html">Reports</a></li>
-                    <li><a href="profile.html">Profile</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h3>Useful Tools</h3>
-                <ul>
-                    <li><a href="books.html">Books</a></li>
-                    <li><a href="schemes.html">Schemes</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h3>Contact</h3>
-                <p>support@smartstartai.com</p>
-                <p>+91 9876543210</p>
-            </div>
-
         </div>
-
-        <div class="footer-bottom">
-            <p>© 2026 SmartStartAI</p>
+        <div class="bb-right">
+            <div class="bb-quote">Read. Learn.<br>Build.</div>
+            <img class="bb-stack" src="image/books-stack.svg" alt="Stack of business books">
         </div>
-    </footer>
+    </section>
+
+    <div class="books-layout">
+
+        <!-- Sidebar -->
+        <aside class="side-col">
+            <div class="cat-box">
+                <div class="cat-title">Browse Categories</div>
+                <ul id="catList"></ul>
+                <ul id="catExtra"></ul>
+            </div>
+            <div class="free-card">
+                <h3>🎁 Free Books for You!</h3>
+                <p>Explore free resources and start learning today.</p>
+                <button id="btnFree">Explore Free</button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <section>
+            <form class="bsearch" id="searchForm">
+                <span class="si">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search for books (e.g. 'Startup', 'Marketing', 'AI')..." maxlength="100">
+                <button type="submit">Search</button>
+            </form>
+
+            <div id="resultsSection" hidden>
+                <div class="sec-head"><h2 id="resultsTitle">Search results</h2></div>
+                <div id="results" class="bk-grid"></div>
+            </div>
+
+            <div class="sec-head">
+                <h2 id="featTitle">🔥 Trending Business Books</h2>
+                <button class="view-all" id="viewAll">View All →</button>
+            </div>
+            <div class="carousel-wrap">
+                <div id="featured" class="carousel"></div>
+                <button class="car-btn prev" id="carPrev" aria-label="Previous">‹</button>
+                <button class="car-btn next" id="carNext" aria-label="Next">›</button>
+            </div>
+
+            <h2 class="sec-h2">⭐ Curated Collections</h2>
+            <div class="collections">
+                <div class="col-card col-1" data-q="startup entrepreneurship" data-title="Startup Essentials">
+                    <div class="cc-icon">🚀</div><b>Startup Essentials</b><span>Must-read books for every entrepreneur.</span><div class="go">Explore →</div>
+                </div>
+                <div class="col-card col-2" data-q="self improvement habits" data-title="Self Improvement">
+                    <div class="cc-icon">🌱</div><b>Self Improvement</b><span>Build better habits, become your best self.</span><div class="go">Explore →</div>
+                </div>
+                <div class="col-card col-3" data-q="financial freedom money" data-title="Financial Freedom">
+                    <div class="cc-icon">📈</div><b>Financial Freedom</b><span>Learn to manage money and grow wealth.</span><div class="go">Explore →</div>
+                </div>
+                <div class="col-card col-4" data-q="artificial intelligence technology" data-title="Tech &amp; AI">
+                    <div class="cc-icon">🤖</div><b>Tech &amp; AI</b><span>Stay ahead with the latest in AI and tech.</span><div class="go">Explore →</div>
+                </div>
+            </div>
+
+            <div class="cta-strip">
+                <div class="trophy">🏆</div>
+                <div class="txt"><b>Knowledge is the key to success!</b><span>Explore our book library and take the first step towards building your dream startup.</span></div>
+                <button id="btnExplore">Start Exploring →</button>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<!-- FOOTER (same on every page) -->
+<footer class="sa-footer">
+    <div class="sa-footer-grid">
+        <div>
+            <div class="f-brand">🚀 Startora AI</div>
+            <p class="f-tag">Learn • Plan • Grow</p>
+            <p class="f-desc">An AI-powered platform that helps new entrepreneurs learn, plan and manage their startup, all in one place.</p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <ul>
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="Learn.html">Learn with AI</a></li>
+                <li><a href="Books.html">Books</a></li>
+                <li><a href="Finance.html">Finance</a></li>
+                <li><a href="Schemes.html">Schemes</a></li>
+                <li><a href="Aboutus.html">About Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>What you get</h3>
+            <ul>
+                <li>🤖 AI tutor with quizzes</li>
+                <li>📚 Business books search</li>
+                <li>📊 Income and expense tracker</li>
+                <li>🏛️ Government schemes guide</li>
+            </ul>
+        </div>
+        <div class="f-connect">
+            <h3>Connect</h3>
+            <p>Designed and built by <b>Madhuri Gulbhile</b></p>
+            <div class="sa-social">
+                <a href="https://github.com/madhurigulbhile" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/madhurigulbhile" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </div>
+    <div class="sa-footer-bottom">© 2026 Startora AI &nbsp;•&nbsp; Made with 💜 in India</div>
+</footer>
 
 <script>
-const API_KEY = "AIzaSyBvyfhZX7PZhSo208yJHSgSCp8rbU5XFx8"; 
+// Backend address. If your js/layout.js already sets window.API_BASE, remove/keep this line as you like.
+window.API_BASE = window.API_BASE || "http://localhost:5000";
 
-// Fetch Books
-async function fetchBooks(query, containerId) {
-    const container = document.getElementById(containerId);
-    container.innerHTML = "Loading...";
+// Books are fetched through your backend, so the Google key stays private in backend/.env
+const PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='150' height='200'><rect width='100%' height='100%' fill='#efe9ff'/><text x='50%' y='50%' fill='#6d28d9' font-family='sans-serif' font-size='14' text-anchor='middle'>No cover</text></svg>");
 
-    try {
-        const url = `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(query)}&maxResults=8&key=${API_KEY}`;
-        const res = await fetch(url);
+const https = (u) => (u || "").replace(/^http:/, "https:");
+const $ = (id) => document.getElementById(id);
 
-        const data = await res.json();
+const CATS = [
+  { label: "Trending Books",      icon: "⭐", q: "business startup",                  title: "🔥 Trending Business Books" },
+  { label: "Business & Startups", icon: "💼", q: "entrepreneurship startup business", title: "💼 Business & Startup Books" },
+  { label: "Self Improvement",    icon: "🧑", q: "self improvement habits",           title: "🧑 Self Improvement Books" },
+  { label: "Finance & Investing", icon: "📈", q: "finance investing money",           title: "📈 Finance & Investing Books" },
+  { label: "Marketing & Growth",  icon: "📣", q: "marketing growth strategy",         title: "📣 Marketing & Growth Books" },
+  { label: "Technology & AI",     icon: "💻", q: "artificial intelligence technology",title: "💻 Technology & AI Books" },
+  { label: "Productivity",        icon: "✅", q: "productivity time management",      title: "✅ Productivity Books" },
+];
+const EXTRA = [
+  { label: "Leadership", icon: "🧭", q: "leadership management", title: "🧭 Leadership Books" },
+  { label: "Sales",      icon: "🤝", q: "sales negotiation",     title: "🤝 Sales Books" },
+];
 
-        if (!data.items) {
-            container.innerHTML = "No books found";
-            return;
-        }
-
-        displayBooks(data, containerId);
-
-    } catch (err) {
-        container.innerHTML = "Error loading books";
+async function fetchBooks(query, box, opts) {
+  opts = opts || {};
+  box.innerHTML = '<p class="empty">Loading...</p>';
+  try {
+    const res = await fetch(`${window.API_BASE}/api/books?q=${encodeURIComponent(query)}`);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    let items = data.items || [];
+    if (opts.freeOnly) {
+      items = items.filter((b) => (b.saleInfo || {}).saleability === "FREE");
     }
-}
-
-// Display Books with FREE / PAID
-function displayBooks(data, containerId) {
-    const container = document.getElementById(containerId);
-    container.innerHTML = "";
-
-    data.items.forEach(book => {
-
-        const info = book.volumeInfo || {};
-        const sale = book.saleInfo || {};
-
-        const title = info.title || "No Title";
-        const authors = info.authors ? info.authors.join(", ") : "Unknown";
-        const image = info.imageLinks?.thumbnail || "https://via.placeholder.com/150";
-        const preview = info.previewLink || "#";
-        const infoLink = info.infoLink || "#";
-
-        // FREE / PAID logic
-        let priceLabel = "Unavailable";
-        let color = "gray";
-
-        if (sale.saleability === "FREE") {
-            priceLabel = "FREE";
-            color = "green";
-        } else if (sale.saleability === "FOR_SALE") {
-            priceLabel = "PAID";
-            color = "red";
-        }
-
-        const div = document.createElement("div");
-        div.className = "book";
-
-        div.innerHTML = `
-            <img src="${image}">
-            <h4>${title}</h4>
-            <p>${authors}</p>
-
-            <span style="
-                display:inline-block;
-                padding:5px 10px;
-                border-radius:20px;
-                font-size:12px;
-                background:${color};
-                color:white;
-                margin-bottom:8px;">
-                ${priceLabel}
-            </span>
-
-            <br>
-
-            <button class="read-btn" onclick="window.location.href = '${preview}'">Read</button>
-            <button class="info-btn" onclick="window.location.href = '${infoLink}'">Info</button>
-        `;
-
-        container.appendChild(div);
-    });
-}
-
-// Search
-function searchBooks() {
-    const query = document.getElementById("searchInput").value.trim();
-    if (!query) {
-        alert("Enter something!");
-        return;
+    if (!items.length) {
+      box.innerHTML = '<p class="empty">' + (opts.freeOnly
+        ? "No free books found for this search. Try another category."
+        : "No books found. Try a different search.") + "</p>";
+      return;
     }
-    fetchBooks(query, "trending");
+    renderBooks(items, box);
+  } catch {
+    box.innerHTML = '<p class="empty">Could not load books right now. Please try again later.</p>';
+  }
 }
 
-document.getElementById("searchBtn").addEventListener("click", searchBooks);
+function renderBooks(items, box) {
+  box.innerHTML = "";
+  items.forEach((b) => {
+    const info = b.volumeInfo || {}, sale = b.saleInfo || {};
+    const isFree = sale.saleability === "FREE";
+    const card = document.createElement("div");
+    card.className = "bk-card";
 
-// Default load
-function loadBooks() {
-    fetchBooks("business", "trending");
-    fetchBooks("self improvement", "popular");
+    const img = document.createElement("img");
+    img.src = https(info.imageLinks && info.imageLinks.thumbnail) || PLACEHOLDER;
+    img.alt = "Cover of " + (info.title || "book");
+    img.loading = "lazy";
+    img.onerror = () => { img.onerror = null; img.src = PLACEHOLDER; };
+
+    const h = document.createElement("h4"); h.textContent = info.title || "Untitled";
+    const a = document.createElement("p"); a.className = "authors";
+    a.textContent = info.authors ? info.authors.join(", ") : "Unknown author";
+    card.append(img, h, a);
+
+    if (isFree || sale.saleability === "FOR_SALE") {
+      const badge = document.createElement("span");
+      badge.className = "bk-badge" + (isFree ? "" : " paid");
+      badge.textContent = isFree ? "Free" : "Paid";
+      card.appendChild(badge);
+    }
+
+    const actions = document.createElement("div"); actions.className = "bk-actions";
+    const link = (url, label, cls) => {
+      if (!url) return;
+      const el = document.createElement("a");
+      el.href = https(url); el.target = "_blank"; el.rel = "noopener noreferrer";
+      el.className = cls; el.textContent = label;
+      actions.appendChild(el);
+    };
+    link(info.previewLink, isFree ? "Read Free" : "Preview", "read");
+    link(info.infoLink, "Details", "more");
+    card.appendChild(actions);
+    box.appendChild(card);
+  });
 }
 
-loadBooks();
+/* ---------- sidebar categories ---------- */
+function buildCats() {
+  const mk = (c, list) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.className = "cat-item";
+    b.innerHTML = '<span class="ci"></span><span class="lb"></span><span class="arrow">›</span>';
+    b.querySelector(".ci").textContent = c.icon;
+    b.querySelector(".lb").textContent = c.label;
+    b.onclick = () => selectCat(c, b);
+    li.appendChild(b);
+    list.appendChild(li);
+    return b;
+  };
+  const first = CATS.map((c) => mk(c, $("catList")))[0];
+  EXTRA.forEach((c) => mk(c, $("catExtra")));
+
+  const more = document.createElement("li");
+  const mb = document.createElement("button");
+  mb.className = "cat-item";
+  mb.innerHTML = '<span class="ci">▦</span><span class="lb">More Categories</span><span class="arrow">⌄</span>';
+  mb.onclick = () => $("catExtra").classList.toggle("open");
+  more.appendChild(mb);
+  $("catList").appendChild(more);
+
+  first.classList.add("active");
+}
+
+function selectCat(c, btn) {
+  document.querySelectorAll(".cat-item").forEach((x) => x.classList.remove("active"));
+  btn.classList.add("active");
+  $("featTitle").textContent = c.title;
+  fetchBooks(c.q, $("featured"));
+}
+
+/* ---------- results section (search, collections, free) ---------- */
+function showResults(title, q, opts) {
+  $("resultsSection").hidden = false;
+  $("resultsTitle").textContent = title;
+  fetchBooks(q, $("results"), opts);
+  $("resultsSection").scrollIntoView({ behavior: "smooth" });
+}
+
+/* ---------- init ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  buildCats();
+  fetchBooks(CATS[0].q, $("featured"));
+
+  $("searchForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = $("searchInput").value.trim();
+    if (!q) return;
+    showResults('Results for "' + q + '"', q);
+  });
+
+  document.querySelectorAll(".col-card").forEach((c) => {
+    c.onclick = () => showResults(c.dataset.title, c.dataset.q);
+  });
+
+  $("btnFree").onclick = () => showResults("🎁 Free books", "business startup free", { freeOnly: true });
+
+  $("btnExplore").onclick = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    $("searchInput").focus();
+  };
+
+  const car = $("featured");
+  $("carPrev").onclick = () => car.scrollBy({ left: -car.clientWidth * 0.8, behavior: "smooth" });
+  $("carNext").onclick = () => car.scrollBy({ left:  car.clientWidth * 0.8, behavior: "smooth" });
+
+  $("viewAll").onclick = () => {
+    const on = car.classList.toggle("grid-mode");
+    $("viewAll").textContent = on ? "Show less ←" : "View All →";
+  };
+});
 </script>
-
+<script src="js/brand.js"></script>
 </body>
 </html>
