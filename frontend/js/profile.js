@@ -7,7 +7,7 @@
 (function () {
   /* The API uses the SAME host as the page (127.0.0.1 or localhost), so the
      session cookie is always sent. Change the port if your backend is not on 5000. */
-  var API = "http://" + (location.hostname || "127.0.0.1") + ":5000";
+  var API = "";
 
   var LOGIN_PAGE    = "login.html";
   var REGISTER_PAGE = "register.html";

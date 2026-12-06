@@ -1,5 +1,5 @@
 const UserData = (function () {
-  const API = "http://" + location.hostname + ":5000";
+  const API_BASE = "";
   return {
     async get(key) {
       try {
