@@ -275,7 +275,7 @@ const path = require("path");
 const FRONTEND_DIR = path.join(__dirname, "..", "frontend");
 
 app.use(express.static(FRONTEND_DIR));
-app.get("/", (req, res) => res.sendFile(path.join(FRONTEND_DIR, "Home.html")));
+app.get("/", (req, res) => res.sendFile(path.join(FRONTEND_DIR, "home.html")));
 /* =========================
    START SERVER
 ========================= */
