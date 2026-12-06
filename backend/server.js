@@ -80,7 +80,12 @@ app.get("/health", (req, res) => res.json({ status: "ok" }));
 ========================= */
 app.post("/register", async (req, res) => {
   try {
-    const { name, email, password, field, role, experience } = req.body;
+    const email = (req.body.email || "").trim().toLowerCase();
+    const { name, password, field, role, experience } = req.body;
+
+    if (!email || !password || password.length < 6) {
+      return res.status(400).json({ message: "Valid email and a password of at least 6 characters are required" });
+    }
 
     const existingUser = await User.findOne({ email });
     if (existingUser) return res.status(400).json({ message: "User already exists" });
@@ -100,7 +105,8 @@ app.post("/register", async (req, res) => {
 ========================= */
 app.post("/login", async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = (req.body.email || "").trim().toLowerCase();
+    const { password } = req.body;
 
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
@@ -152,7 +158,7 @@ app.get("/logout", (req, res) => {
 ========================= */
 app.post("/forgot-password", async (req, res) => {
   try {
-    const { email } = req.body;
+    const email = (req.body.email || "").trim().toLowerCase();
 
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
@@ -181,7 +187,8 @@ app.post("/forgot-password", async (req, res) => {
 ========================= */
 app.post("/reset-password", async (req, res) => {
   try {
-    const { email, otp, newPassword } = req.body;
+    const email = (req.body.email || "").trim().toLowerCase();
+    const { otp, newPassword } = req.body;
 
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
@@ -212,7 +219,12 @@ app.get("/dashboard", (req, res) => {
 /* =========================
    AI: CHAT + QUIZ  (provider set by LLM_PROVIDER)
 ========================= */
-app.use("/api/ai", require("./routes/ai"));
+function requireAuth(req, res, next) {
+  if (!req.session.user) return res.status(401).json({ message: "Please log in" });
+  next();
+}
+
+app.use("/api/ai", requireAuth, require("./routes/ai"));
 app.use("/api/books", require("./routes/books"));
 
 /* ===== PER-USER DATA (finance, learning progress, chat) ===== */
@@ -263,7 +275,7 @@ const path = require("path");
 const FRONTEND_DIR = path.join(__dirname, "..", "frontend");
 
 app.use(express.static(FRONTEND_DIR));
-app.get("/", (req, res) => res.sendFile(path.join(FRONTEND_DIR, "home.html")));
+app.get("/", (req, res) => res.sendFile(path.join(FRONTEND_DIR, "Home.html")));
 /* =========================
    START SERVER
 ========================= */

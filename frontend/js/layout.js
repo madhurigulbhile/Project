@@ -69,7 +69,7 @@
 
     const wrap = document.createElement("div");
     wrap.innerHTML = `
-      <button id="chat-toggle" aria-label="Open chat">💬</button>
+     <button id="chatFab" class="chat-fab" data-requires-login>💬</button>
       <div id="chatbot" class="hidden" role="dialog" aria-label="Startora AI chat">
         <div class="cb-head"><span>Startora AI</span><div><button id="cb-clear">Clear</button><button id="cb-close" aria-label="Close">✕</button></div></div>
         <div id="cb-log" aria-live="polite"></div>

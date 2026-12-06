@@ -142,7 +142,10 @@ $("loginForm").addEventListener("submit", async (e) => {
 
         if (res.ok) {
             say(msg, "Login successful! Redirecting...", "success");
-            setTimeout(() => { window.location.href = "home.html"; }, 900);
+            setTimeout(() => {
+    const next = new URLSearchParams(location.search).get("next");
+    window.location.href = (next && /^[a-z0-9_-]+\.html$/i.test(next)) ? next : "home.html";
+}, 900);
         } else {
             say(msg, data.message || "Invalid email or password.", "error");
             btn.disabled = false; btn.textContent = "Login";
