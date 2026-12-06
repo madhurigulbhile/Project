@@ -28,7 +28,7 @@ if (isProd) app.set("trust proxy", 1);
 /* =========================
    MIDDLEWARE
 ========================= */
-app.use(express.json({ limit: "10kb" }));
+app.use(express.json({ limit: "1mb" }));
 
 app.use(cors({
   origin: (process.env.FRONTEND_URL || "http://127.0.0.1:5500").split(","),
@@ -43,7 +43,7 @@ app.use(session({
   cookie: {
     httpOnly: true,
     secure: isProd,
-    sameSite: isProd ? "none" : "lax", // "none" is needed when frontend and backend are on different domains
+    sameSite:"lax", // "none" is needed when frontend and backend are on different domains
     maxAge: 1000 * 60 * 60 * 24 * 7,
   },
 }));
@@ -80,7 +80,12 @@ app.get("/health", (req, res) => res.json({ status: "ok" }));
 ========================= */
 app.post("/register", async (req, res) => {
   try {
-    const { name, email, password, field, role, experience } = req.body;
+    const email = (req.body.email || "").trim().toLowerCase();
+    const { name, password, field, role, experience } = req.body;
+
+    if (!email || !password || password.length < 6) {
+      return res.status(400).json({ message: "Valid email and a password of at least 6 characters are required" });
+    }
 
     const existingUser = await User.findOne({ email });
     if (existingUser) return res.status(400).json({ message: "User already exists" });
@@ -100,7 +105,8 @@ app.post("/register", async (req, res) => {
 ========================= */
 app.post("/login", async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = (req.body.email || "").trim().toLowerCase();
+    const { password } = req.body;
 
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
@@ -152,7 +158,7 @@ app.get("/logout", (req, res) => {
 ========================= */
 app.post("/forgot-password", async (req, res) => {
   try {
-    const { email } = req.body;
+    const email = (req.body.email || "").trim().toLowerCase();
 
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
@@ -163,7 +169,7 @@ app.post("/forgot-password", async (req, res) => {
     await user.save();
 
     await transporter.sendMail({
-      from: '"FounderMentor AI" <no-reply@foundermentor.com>',
+      from: '"Startora AI" <no-reply@startora.com>',
       to: email,
       subject: "OTP for Reset Password",
       html: `<p>Your OTP is <b>${otp}</b>. Valid for 5 minutes.</p>`,
@@ -181,7 +187,8 @@ app.post("/forgot-password", async (req, res) => {
 ========================= */
 app.post("/reset-password", async (req, res) => {
   try {
-    const { email, otp, newPassword } = req.body;
+    const email = (req.body.email || "").trim().toLowerCase();
+    const { otp, newPassword } = req.body;
 
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
@@ -225,26 +232,45 @@ function requireLogin(req, res, next) {
 }
 
 app.get("/api/data/:key", requireLogin, async (req, res) => {
-  const doc = await UserData.findOne({ email: req.session.user.email, key: req.params.key });
-  res.json({ value: doc ? doc.value : null });
+  try {
+    const doc = await UserData.findOne({ email: req.session.user.email, key: req.params.key });
+    res.json({ value: doc ? doc.value : null });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Server error" });
+  }
 });
 
 app.put("/api/data/:key", requireLogin, async (req, res) => {
-  await UserData.findOneAndUpdate(
-    { email: req.session.user.email, key: req.params.key },
-    { value: req.body.value },
-    { upsert: true }
-  );
-  res.json({ ok: true });
+  try {
+    await UserData.findOneAndUpdate(
+      { email: req.session.user.email, key: req.params.key },
+      { value: req.body.value },
+      { upsert: true }
+    );
+    res.json({ ok: true });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Server error" });
+  }
 });
 
 app.delete("/api/data/:key", requireLogin, async (req, res) => {
-  await UserData.deleteOne({ email: req.session.user.email, key: req.params.key });
-  res.json({ ok: true });
+  try {
+    await UserData.deleteOne({ email: req.session.user.email, key: req.params.key });
+    res.json({ ok: true });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Server error" });
+  }
 });
 
 /* (GET /users removed: it exposed every user's data publicly) */
+const path = require("path");
+const FRONTEND_DIR = path.join(__dirname, "..", "frontend");
 
+app.use(express.static(FRONTEND_DIR));
+app.get("/", (req, res) => res.sendFile(path.join(FRONTEND_DIR, "Home.html")));
 /* =========================
    START SERVER
 ========================= */
