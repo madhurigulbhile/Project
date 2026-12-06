@@ -161,7 +161,7 @@ $("registerForm").addEventListener("submit", async (e) => {
     say("Please wait...", "info");
 
     try {
-        const res = await fetch(API + "/register", {
+        const res = await fetch((window.API_BASE || "") + "/register", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(user)

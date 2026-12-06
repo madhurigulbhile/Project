@@ -77,7 +77,7 @@
 
     menu.querySelector("#pmLogout").addEventListener("click", function () {
       this.disabled = true; this.textContent = "Logging out...";
-      fetch(API + "/logout", {credentials: "include"})
+      fetch((window.API_BASE || "") + "/logout", {credentials: "include"})
         .catch(function () {})
         .then(function () { window.location.href = LOGIN_PAGE; });
     });
@@ -85,7 +85,7 @@
 
   function loadUser() {
     showLoading();
-    fetch(API + "/user", {credentials: "include"})
+    fetch((window.API_BASE || "") + "/user", {credentials: "include"})
       .then(function (r) {
         if (r.status === 401) { showLoggedOut(); return null; }
         if (!r.ok) throw new Error("Server error " + r.status);

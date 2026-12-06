@@ -98,7 +98,7 @@
 </div>
 
 <script>
-const API_BASE = "";
+const API = "";
 const $ = (id) => document.getElementById(id);
 
 function say(el, text, type){ el.textContent = text; el.className = "msg " + (type || ""); }
@@ -132,7 +132,7 @@ $("loginForm").addEventListener("submit", async (e) => {
     say(msg, "Please wait...", "info");
 
     try {
-        const res = await fetch(API + "/login", {
+        const res = await fetch((window.API_BASE || "") + "/login", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "include",           // needed for the login session cookie
@@ -161,7 +161,7 @@ $("sendOtpBtn").onclick = async () => {
 
     btn.disabled = true; say(msg, "Sending OTP...", "info");
     try {
-        const res = await fetch(API + "/forgot-password", {
+        const res = await fetch((window.API_BASE || "") + "/forgot-password", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email })
@@ -188,7 +188,7 @@ $("resetBtn").onclick = async () => {
 
     btn.disabled = true; say(msg, "Resetting password...", "info");
     try {
-        const res = await fetch(API + "/reset-password", {
+        const res = await fetch((window.API_BASE || "") + "/reset-password", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, otp, newPassword })
