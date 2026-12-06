@@ -80,12 +80,7 @@ app.get("/health", (req, res) => res.json({ status: "ok" }));
 ========================= */
 app.post("/register", async (req, res) => {
   try {
-    const email = (req.body.email || "").trim().toLowerCase();
-    const { name, password, field, role, experience } = req.body;
-
-    if (!email || !password || password.length < 6) {
-      return res.status(400).json({ message: "Valid email and a password of at least 6 characters are required" });
-    }
+    const { name, email, password, field, role, experience } = req.body;
 
     const existingUser = await User.findOne({ email });
     if (existingUser) return res.status(400).json({ message: "User already exists" });
@@ -105,8 +100,7 @@ app.post("/register", async (req, res) => {
 ========================= */
 app.post("/login", async (req, res) => {
   try {
-    const email = (req.body.email || "").trim().toLowerCase();
-    const { password } = req.body;
+    const { email, password } = req.body;
 
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
@@ -158,7 +152,7 @@ app.get("/logout", (req, res) => {
 ========================= */
 app.post("/forgot-password", async (req, res) => {
   try {
-    const email = (req.body.email || "").trim().toLowerCase();
+    const { email } = req.body;
 
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
@@ -187,8 +181,7 @@ app.post("/forgot-password", async (req, res) => {
 ========================= */
 app.post("/reset-password", async (req, res) => {
   try {
-    const email = (req.body.email || "").trim().toLowerCase();
-    const { otp, newPassword } = req.body;
+    const { email, otp, newPassword } = req.body;
 
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });

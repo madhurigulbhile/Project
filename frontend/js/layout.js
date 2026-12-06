@@ -3,7 +3,7 @@
    Optional: <body data-chatbot="off"> to hide the floating chatbot.
    Load js/userdata.js BEFORE this file so chat history is saved per user. */
 (function () {
-  const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const IS_LOCAL = ["127.0.0.1"].includes(location.hostname);
   // Uses the SAME host as the page, so the login cookie is sent (127.0.0.1 vs localhost matter).
   // After deploy: set window.API_BASE = "https://your-backend-url" before this script if backend is on another URL.
   const API_BASE = window.API_BASE !== undefined ? window.API_BASE : (IS_LOCAL ? "http://" + location.hostname + ":5000" : "");
