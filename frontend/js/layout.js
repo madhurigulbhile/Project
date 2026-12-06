@@ -17,8 +17,8 @@
   };
 
   const LINKS = [
-    ["home.html", "Home"], ["Learn.html", "Learn with AI"], ["Books.html", "Books"],
-    ["Finance.html", "Finance"], ["Schemes.html", "Schemes"], ["Aboutus.html", "About Us"],
+    ["home.html", "Home"], ["learn.html", "Learn with AI"], ["books.html", "Books"],
+    ["Finance.html", "Finance"], ["Schemes.html", "Schemes"], ["aboutus.html", "About Us"],
   ];
   const current = (location.pathname.split("/").pop() || "home.html").toLowerCase();
 

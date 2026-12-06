@@ -20,7 +20,7 @@
     document.querySelectorAll(".brand").forEach(function (el) {
       if (el.querySelector(".brand-logo")) return;
       var insideLink = el.tagName === "A" || el.closest("a");
-      el.innerHTML = insideLink ? imgs : '<a href="Home.html">' + imgs + "</a>";
+      el.innerHTML = insideLink ? imgs : '<a href="home.html">' + imgs + "</a>";
     });
   }
 
