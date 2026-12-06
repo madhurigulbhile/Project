@@ -21,8 +21,8 @@
             '<li><a href="home.html">Home</a></li>' +
             '<li><a href="learn.html">Learn with AI</a></li>' +
             '<li><a href="books.html">Books</a></li>' +
-            '<li><a href="Finance.html">Finance</a></li>' +
-            '<li><a href="Schemes.html">Schemes</a></li>' +
+            '<li><a href="finance.html">Finance</a></li>' +
+            '<li><a href="schemes.html">Schemes</a></li>' +
             '<li><a href="aboutus.html">About Us</a></li>' +
           '</ul>' +
         '</div>' +
